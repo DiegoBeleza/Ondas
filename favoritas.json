@@ -1,0 +1,1629 @@
+{
+ "praias": [
+  {
+   "nome": "Juquehy",
+   "cidade": "São Sebastião, SP",
+   "ordem": 1,
+   "face": 170,
+   "lido_em": "2026-12-27T21:05:00-03:00",
+   "leituras": [
+    {
+     "fonte": "Waves",
+     "url": "https://www.waves.com.br/surf/ondas/picos/sp/sao-sebastiao/juquei/",
+     "emitida": "2026-12-27",
+     "dias": {
+      "2026-12-28": {
+       "am": {
+        "h": 0.4,
+        "t": 6.0,
+        "d": "SSO",
+        "v": 5.0,
+        "vd": "ESE"
+       },
+       "pm": {
+        "h": 0.5,
+        "t": 7.0,
+        "d": "S",
+        "v": 9.0,
+        "vd": "S"
+       }
+      },
+      "2026-12-29": {
+       "am": {
+        "h": 0.6,
+        "t": 6.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "N"
+       },
+       "pm": {
+        "h": 0.6,
+        "t": 9.0,
+        "d": "S",
+        "v": 10.0,
+        "vd": "S"
+       }
+      },
+      "2026-12-30": {
+       "am": {
+        "h": 0.55,
+        "t": 9.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "NNE"
+       },
+       "pm": {
+        "h": 0.5,
+        "t": 9.0,
+        "d": "S",
+        "v": 7.0,
+        "vd": "SSE"
+       }
+      },
+      "2026-12-31": {
+       "am": {
+        "h": 0.4,
+        "t": 8.0,
+        "d": "SSE",
+        "v": 13.0,
+        "vd": "N"
+       },
+       "pm": {
+        "h": 0.45,
+        "t": 9.0,
+        "d": "S",
+        "v": 3.0,
+        "vd": "SO"
+       }
+      },
+      "2027-01-01": {
+       "am": {
+        "h": 0.7,
+        "t": 7.0,
+        "d": "S",
+        "v": 7.0,
+        "vd": "SO"
+       },
+       "pm": {
+        "h": 0.6,
+        "t": 7.0,
+        "d": "S",
+        "v": 11.0,
+        "vd": "SSO"
+       }
+      },
+      "2027-01-02": {
+       "am": {
+        "h": 0.9,
+        "t": 7.0,
+        "d": "S",
+        "v": 2.0,
+        "vd": "L"
+       },
+       "pm": {
+        "h": 0.85,
+        "t": 9.0,
+        "d": "S",
+        "v": 8.0,
+        "vd": "SSE"
+       }
+      }
+     },
+     "local": true
+    },
+    {
+     "fonte": "Surf-Forecast",
+     "url": "https://pt.surf-forecast.com/breaks/Praiado-Juquei/forecasts/latest/six_day",
+     "emitida": "2026-12-27 14h",
+     "dias": {
+      "2026-12-28": {
+       "am": {
+        "h": 0.6,
+        "t": 6.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "SSE"
+       },
+       "pm": {
+        "h": 0.7,
+        "t": 6.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "SSE"
+       }
+      },
+      "2026-12-29": {
+       "am": {
+        "h": 0.5,
+        "t": 8.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "SSO"
+       },
+       "pm": {
+        "h": 0.6,
+        "t": 8.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "SSE"
+       }
+      },
+      "2026-12-30": {
+       "am": {
+        "h": 0.8,
+        "t": 7.0,
+        "d": "ESE",
+        "v": 5.0,
+        "vd": "SSE"
+       },
+       "pm": {
+        "h": 0.8,
+        "t": 8.0,
+        "d": "ESE",
+        "v": 5.0,
+        "vd": "SSE"
+       }
+      },
+      "2026-12-31": {
+       "am": {
+        "h": 0.8,
+        "t": 8.0,
+        "d": "ESE",
+        "v": 0.0,
+        "vd": "O"
+       },
+       "pm": {
+        "h": 0.8,
+        "t": 8.0,
+        "d": "ESE",
+        "v": 15.0,
+        "vd": "SO"
+       }
+      },
+      "2027-01-01": {
+       "am": {
+        "h": 0.6,
+        "t": 8.0,
+        "d": "L",
+        "v": 5.0,
+        "vd": "SO"
+       },
+       "pm": {
+        "h": 0.5,
+        "t": 7.0,
+        "d": "L",
+        "v": 10.0,
+        "vd": "SSO"
+       }
+      },
+      "2027-01-02": {
+       "am": {
+        "h": 0.8,
+        "t": 9.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "S"
+       },
+       "pm": {
+        "h": 0.8,
+        "t": 8.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "SSO"
+       }
+      }
+     }
+    },
+    {
+     "fonte": "Tábua de Marés",
+     "url": "https://tabuademares.com/br/so-paulo/juquei/previsao/ondas",
+     "emitida": "2026-12-27",
+     "dias": {
+      "2026-12-28": {
+       "am": {
+        "h": 0.8,
+        "d": "SE"
+       },
+       "pm": {
+        "h": 0.9,
+        "d": "S"
+       }
+      },
+      "2026-12-29": {
+       "am": {
+        "h": 1.0,
+        "d": "SSE"
+       },
+       "pm": {
+        "h": 1.0,
+        "d": "S"
+       }
+      },
+      "2026-12-30": {
+       "am": {
+        "h": 1.0,
+        "d": "S"
+       },
+       "pm": {
+        "h": 1.1,
+        "d": "SSE"
+       }
+      },
+      "2026-12-31": {
+       "am": {
+        "h": 1.0,
+        "d": "ESE"
+       },
+       "pm": {
+        "h": 1.0,
+        "d": "L"
+       }
+      },
+      "2027-01-01": {
+       "am": {
+        "h": 1.4,
+        "d": "S"
+       },
+       "pm": {
+        "h": 1.3,
+        "d": "S"
+       }
+      },
+      "2027-01-02": {
+       "am": {
+        "h": 1.6,
+        "d": "S"
+       },
+       "pm": {
+        "h": 1.4,
+        "d": "S"
+       }
+      }
+     }
+    }
+   ],
+   "mare": {
+    "fonte": "Surf-Forecast",
+    "dias": {
+     "2026-12-27": [
+      {
+       "hora": "16:17",
+       "m": 1.07
+      },
+      {
+       "hora": "23:44",
+       "m": 0.12
+      }
+     ],
+     "2026-12-28": [
+      {
+       "hora": "05:30",
+       "m": 0.94
+      },
+      {
+       "hora": "11:56",
+       "m": 0.57
+      },
+      {
+       "hora": "16:56",
+       "m": 1.05
+      }
+     ],
+     "2026-12-29": [
+      {
+       "hora": "00:28",
+       "m": 0.23
+      },
+      {
+       "hora": "06:01",
+       "m": 0.86
+      },
+      {
+       "hora": "12:27",
+       "m": 0.58
+      },
+      {
+       "hora": "17:40",
+       "m": 0.99
+      }
+     ],
+     "2026-12-30": [
+      {
+       "hora": "01:19",
+       "m": 0.35
+      },
+      {
+       "hora": "06:36",
+       "m": 0.81
+      },
+      {
+       "hora": "13:21",
+       "m": 0.57
+      },
+      {
+       "hora": "18:31",
+       "m": 0.91
+      }
+     ],
+     "2026-12-31": [
+      {
+       "hora": "02:23",
+       "m": 0.45
+      },
+      {
+       "hora": "07:17",
+       "m": 0.76
+      },
+      {
+       "hora": "14:42",
+       "m": 0.54
+      },
+      {
+       "hora": "19:43",
+       "m": 0.82
+      }
+     ],
+     "2027-01-01": [
+      {
+       "hora": "03:42",
+       "m": 0.52
+      },
+      {
+       "hora": "08:17",
+       "m": 0.73
+      },
+      {
+       "hora": "16:06",
+       "m": 0.48
+      },
+      {
+       "hora": "22:36",
+       "m": 0.78
+      }
+     ],
+     "2027-01-02": [
+      {
+       "hora": "10:06",
+       "m": 0.72
+      },
+      {
+       "hora": "17:19",
+       "m": 0.39
+      }
+     ]
+    }
+   },
+   "nota": "",
+   "em": "em Juquehy",
+   "ideal": {
+    "ondulacao": "Sul e sudeste",
+    "vento": "Norte (terral); noroeste e nordeste também servem",
+    "tamanho": "De 1,2 a 2,1 m, com mais de 10 s",
+    "mare": "Média, segundo um guia; outros dizem que funciona em todas",
+    "obs": "O mar costuma ser maior no canto direito. Acima de 2 m, a onda tende a fechar.",
+    "arco_onda": [
+     135,
+     180
+    ],
+    "arco_vento": [
+     315,
+     45
+    ],
+    "fontes": [
+     {
+      "nome": "Waves",
+      "url": "https://guia.waves.com.br/waves/guia/picos/juquei/"
+     },
+     {
+      "nome": "Surf-Forecast",
+      "url": "https://pt.surf-forecast.com/breaks/Praiado-Juquei"
+     },
+     {
+      "nome": "Prancha Nova",
+      "url": "https://pranchanova.com/conteudo/sao-sebastiao-maresias/"
+     },
+     {
+      "nome": "Mondo",
+      "url": "https://www.mondo.surf/surf-spot/juquehy/guide/12826"
+     }
+    ]
+   },
+   "windguru": {
+    "fonte": "Windguru",
+    "url": "https://www.windguru.cz/1217427",
+    "emitida": "2026-12-28 06h30",
+    "dias": {
+     "2026-12-28": {
+      "am": {
+       "h": 0.8,
+       "t": 7.0,
+       "d": "SSE",
+       "v": 7.0,
+       "vd": "SE"
+      },
+      "pm": {
+       "h": 0.8,
+       "t": 7.0,
+       "d": "S",
+       "v": 13.0,
+       "vd": "SE"
+      }
+     },
+     "2026-12-29": {
+      "am": {
+       "h": 0.8,
+       "t": 6.0,
+       "d": "SSE",
+       "v": 6.0,
+       "vd": "S"
+      },
+      "pm": {
+       "h": 0.9,
+       "t": 9.0,
+       "d": "S",
+       "v": 7.0,
+       "vd": "S"
+      }
+     },
+     "2026-12-30": {
+      "am": {
+       "h": 0.9,
+       "t": 8.0,
+       "d": "S",
+       "v": 6.0,
+       "vd": "SSO"
+      },
+      "pm": {
+       "h": 0.9,
+       "t": 8.0,
+       "d": "ESE",
+       "v": 9.0,
+       "vd": "SSE"
+      }
+     },
+     "2026-12-31": {
+      "am": {
+       "h": 0.9,
+       "t": 8.0,
+       "d": "ESE",
+       "v": 6.0,
+       "vd": "OSO"
+      },
+      "pm": {
+       "h": 0.9,
+       "t": 8.0,
+       "d": "ESE",
+       "v": 11.0,
+       "vd": "SO"
+      }
+     },
+     "2027-01-01": {
+      "am": {
+       "h": 1.1,
+       "t": 7.0,
+       "d": "S",
+       "v": 7.0,
+       "vd": "SO"
+      },
+      "pm": {
+       "h": 1.0,
+       "t": 6.0,
+       "d": "S",
+       "v": 7.0,
+       "vd": "S"
+      }
+     },
+     "2027-01-02": {
+      "am": {
+       "h": 1.0,
+       "t": 9.0,
+       "d": "S",
+       "v": 6.0,
+       "vd": "S"
+      },
+      "pm": {
+       "h": 1.0,
+       "t": 9.0,
+       "d": "S",
+       "v": 7.0,
+       "vd": "S"
+      }
+     }
+    }
+   },
+   "id": "juquehy"
+  },
+  {
+   "nome": "Baleia",
+   "cidade": "São Sebastião, SP",
+   "ordem": 2,
+   "face": 175,
+   "lido_em": "2026-12-27T21:05:00-03:00",
+   "leituras": [
+    {
+     "fonte": "Waves",
+     "url": "https://www.waves.com.br/surf/ondas/picos/sp/sao-sebastiao/baleia/",
+     "emitida": "2026-12-27",
+     "dias": {
+      "2026-12-28": {
+       "am": {
+        "h": 0.4,
+        "t": 7.0,
+        "d": "SSO",
+        "v": 4.0,
+        "vd": "ESE"
+       },
+       "pm": {
+        "h": 0.5,
+        "t": 7.0,
+        "d": "SSO",
+        "v": 9.0,
+        "vd": "S"
+       }
+      },
+      "2026-12-29": {
+       "am": {
+        "h": 0.65,
+        "t": 6.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "N"
+       },
+       "pm": {
+        "h": 0.7,
+        "t": 9.0,
+        "d": "S",
+        "v": 10.0,
+        "vd": "S"
+       }
+      },
+      "2026-12-30": {
+       "am": {
+        "h": 0.55,
+        "t": 9.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "NNE"
+       },
+       "pm": {
+        "h": 0.5,
+        "t": 9.0,
+        "d": "S",
+        "v": 7.0,
+        "vd": "SE"
+       }
+      },
+      "2026-12-31": {
+       "am": {
+        "h": 0.4,
+        "t": 8.0,
+        "d": "S",
+        "v": 13.0,
+        "vd": "N"
+       },
+       "pm": {
+        "h": 0.4,
+        "t": 9.0,
+        "d": "S",
+        "v": 4.0,
+        "vd": "SO"
+       }
+      },
+      "2027-01-01": {
+       "am": {
+        "h": 0.75,
+        "t": 7.0,
+        "d": "S",
+        "v": 7.0,
+        "vd": "SO"
+       },
+       "pm": {
+        "h": 0.65,
+        "t": 7.0,
+        "d": "S",
+        "v": 11.0,
+        "vd": "SSO"
+       }
+      },
+      "2027-01-02": {
+       "am": {
+        "h": 0.95,
+        "t": 9.0,
+        "d": "S",
+        "v": 2.0,
+        "vd": "L"
+       },
+       "pm": {
+        "h": 0.85,
+        "t": 9.0,
+        "d": "S",
+        "v": 7.0,
+        "vd": "S"
+       }
+      }
+     },
+     "local": true
+    },
+    {
+     "fonte": "Surf-Forecast",
+     "url": "https://pt.surf-forecast.com/breaks/Praiada-Baleia/forecasts/latest/six_day",
+     "emitida": "2026-12-27 14h",
+     "dias": {
+      "2026-12-28": {
+       "am": {
+        "h": 0.6,
+        "t": 6.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "SSE"
+       },
+       "pm": {
+        "h": 0.7,
+        "t": 6.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "S"
+       }
+      },
+      "2026-12-29": {
+       "am": {
+        "h": 0.5,
+        "t": 8.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "S"
+       },
+       "pm": {
+        "h": 0.6,
+        "t": 8.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "SSE"
+       }
+      },
+      "2026-12-30": {
+       "am": {
+        "h": 0.8,
+        "t": 7.0,
+        "d": "ESE",
+        "v": 5.0,
+        "vd": "SSE"
+       },
+       "pm": {
+        "h": 0.8,
+        "t": 8.0,
+        "d": "ESE",
+        "v": 5.0,
+        "vd": "SE"
+       }
+      },
+      "2026-12-31": {
+       "am": {
+        "h": 0.8,
+        "t": 8.0,
+        "d": "ESE",
+        "v": 0.0,
+        "vd": "O"
+       },
+       "pm": {
+        "h": 0.8,
+        "t": 8.0,
+        "d": "ESE",
+        "v": 15.0,
+        "vd": "OSO"
+       }
+      },
+      "2027-01-01": {
+       "am": {
+        "h": 0.6,
+        "t": 8.0,
+        "d": "L",
+        "v": 5.0,
+        "vd": "SO"
+       },
+       "pm": {
+        "h": 0.5,
+        "t": 7.0,
+        "d": "L",
+        "v": 10.0,
+        "vd": "SSO"
+       }
+      },
+      "2027-01-02": {
+       "am": {
+        "h": 0.8,
+        "t": 9.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "SSO"
+       },
+       "pm": {
+        "h": 0.8,
+        "t": 8.0,
+        "d": "S",
+        "v": 5.0,
+        "vd": "SSO"
+       }
+      }
+     }
+    },
+    {
+     "fonte": "Tábua de Marés (Juqueí)",
+     "url": "https://tabuademares.com/br/so-paulo/juquei/previsao/ondas",
+     "emitida": "2026-12-27",
+     "dias": {
+      "2026-12-28": {
+       "am": {
+        "h": 0.8,
+        "d": "SE"
+       },
+       "pm": {
+        "h": 0.9,
+        "d": "S"
+       }
+      },
+      "2026-12-29": {
+       "am": {
+        "h": 1.0,
+        "d": "SSE"
+       },
+       "pm": {
+        "h": 1.0,
+        "d": "S"
+       }
+      },
+      "2026-12-30": {
+       "am": {
+        "h": 1.0,
+        "d": "S"
+       },
+       "pm": {
+        "h": 1.1,
+        "d": "SSE"
+       }
+      },
+      "2026-12-31": {
+       "am": {
+        "h": 1.0,
+        "d": "ESE"
+       },
+       "pm": {
+        "h": 1.0,
+        "d": "L"
+       }
+      },
+      "2027-01-01": {
+       "am": {
+        "h": 1.4,
+        "d": "S"
+       },
+       "pm": {
+        "h": 1.3,
+        "d": "S"
+       }
+      },
+      "2027-01-02": {
+       "am": {
+        "h": 1.6,
+        "d": "S"
+       },
+       "pm": {
+        "h": 1.4,
+        "d": "S"
+       }
+      }
+     }
+    }
+   ],
+   "mare": {
+    "fonte": "Surf-Forecast",
+    "dias": {
+     "2026-12-27": [
+      {
+       "hora": "16:17",
+       "m": 1.07
+      },
+      {
+       "hora": "23:44",
+       "m": 0.12
+      }
+     ],
+     "2026-12-28": [
+      {
+       "hora": "05:30",
+       "m": 0.94
+      },
+      {
+       "hora": "11:56",
+       "m": 0.57
+      },
+      {
+       "hora": "16:56",
+       "m": 1.05
+      }
+     ],
+     "2026-12-29": [
+      {
+       "hora": "00:28",
+       "m": 0.23
+      },
+      {
+       "hora": "06:01",
+       "m": 0.86
+      },
+      {
+       "hora": "12:27",
+       "m": 0.58
+      },
+      {
+       "hora": "17:40",
+       "m": 0.99
+      }
+     ],
+     "2026-12-30": [
+      {
+       "hora": "01:19",
+       "m": 0.35
+      },
+      {
+       "hora": "06:36",
+       "m": 0.81
+      },
+      {
+       "hora": "13:21",
+       "m": 0.57
+      },
+      {
+       "hora": "18:31",
+       "m": 0.91
+      }
+     ],
+     "2026-12-31": [
+      {
+       "hora": "02:23",
+       "m": 0.45
+      },
+      {
+       "hora": "07:17",
+       "m": 0.76
+      },
+      {
+       "hora": "14:42",
+       "m": 0.54
+      },
+      {
+       "hora": "19:43",
+       "m": 0.82
+      }
+     ],
+     "2027-01-01": [
+      {
+       "hora": "03:42",
+       "m": 0.52
+      },
+      {
+       "hora": "08:17",
+       "m": 0.73
+      },
+      {
+       "hora": "16:06",
+       "m": 0.48
+      },
+      {
+       "hora": "22:36",
+       "m": 0.78
+      }
+     ],
+     "2027-01-02": [
+      {
+       "hora": "10:06",
+       "m": 0.72
+      },
+      {
+       "hora": "17:19",
+       "m": 0.39
+      }
+     ]
+    }
+   },
+   "nota": "O Tábua de Marés entra aqui com a previsão de Juqueí, praia vizinha.",
+   "em": "na Baleia",
+   "ideal": {
+    "ondulacao": "Sul e sudeste",
+    "vento": "Quadrante norte (terral), de noroeste a nordeste",
+    "tamanho": "Acima de 1,2 m, com 8 a 13 s",
+    "mare": "Qualquer uma",
+    "obs": "As melhores valas ficam no Canto Mágico, o canto direito. É opção para quando o mar está pesado nas praias mais expostas. Guias antigos também citam vento leste.",
+    "arco_onda": [
+     135,
+     180
+    ],
+    "arco_vento": [
+     315,
+     45
+    ],
+    "fontes": [
+     {
+      "nome": "Waves",
+      "url": "https://guia.waves.com.br/waves/guia/picos/baleia/"
+     },
+     {
+      "nome": "Surf-Forecast",
+      "url": "https://pt.surf-forecast.com/breaks/Praiada-Baleia"
+     },
+     {
+      "nome": "Prancha Nova",
+      "url": "https://pranchanova.com/conteudo/sao-sebastiao-maresias/"
+     }
+    ]
+   },
+   "windguru": {
+    "fonte": "Windguru",
+    "url": "https://www.windguru.cz/712803",
+    "emitida": "2026-12-28 06h30",
+    "dias": {
+     "2026-12-28": {
+      "am": {
+       "v": 7.0,
+       "vd": "SE"
+      },
+      "pm": {
+       "v": 13.0,
+       "vd": "SE"
+      }
+     },
+     "2026-12-29": {
+      "am": {
+       "v": 4.0,
+       "vd": "SSE"
+      },
+      "pm": {
+       "v": 7.0,
+       "vd": "S"
+      }
+     },
+     "2026-12-30": {
+      "am": {
+       "v": 6.0,
+       "vd": "S"
+      },
+      "pm": {
+       "v": 9.0,
+       "vd": "SE"
+      }
+     },
+     "2026-12-31": {
+      "am": {
+       "v": 6.0,
+       "vd": "OSO"
+      },
+      "pm": {
+       "v": 11.0,
+       "vd": "SO"
+      }
+     },
+     "2027-01-01": {
+      "am": {
+       "v": 7.0,
+       "vd": "SO"
+      },
+      "pm": {
+       "v": 7.0,
+       "vd": "S"
+      }
+     },
+     "2027-01-02": {
+      "am": {
+       "v": 6.0,
+       "vd": "S"
+      },
+      "pm": {
+       "v": 7.0,
+       "vd": "S"
+      }
+     }
+    }
+   },
+   "id": "baleia"
+  },
+  {
+   "nome": "Riviera",
+   "cidade": "São Lourenço, Bertioga, SP",
+   "ordem": 3,
+   "face": 160,
+   "lido_em": "2026-12-27T21:05:00-03:00",
+   "leituras": [
+    {
+     "fonte": "Waves (meio da praia)",
+     "url": "https://www.waves.com.br/surf/ondas/picos/sp/bertioga/riviera-meio/",
+     "emitida": "2026-12-27",
+     "dias": {
+      "2026-12-28": {
+       "am": {
+        "h": 0.45,
+        "t": 8.0,
+        "d": "S",
+        "v": 6.0,
+        "vd": "SE"
+       },
+       "pm": {
+        "h": 0.5,
+        "t": 7.0,
+        "d": "S",
+        "v": 9.0,
+        "vd": "SSE"
+       }
+      },
+      "2026-12-29": {
+       "am": {
+        "h": 0.65,
+        "t": 9.0,
+        "d": "SSE",
+        "v": 5.0,
+        "vd": "NNO"
+       },
+       "pm": {
+        "h": 0.7,
+        "t": 9.0,
+        "d": "SSE",
+        "v": 11.0,
+        "vd": "SSE"
+       }
+      },
+      "2026-12-30": {
+       "am": {
+        "h": 0.65,
+        "t": 8.0,
+        "d": "SSE",
+        "v": 7.0,
+        "vd": "N"
+       },
+       "pm": {
+        "h": 0.55,
+        "t": 9.0,
+        "d": "SSE",
+        "v": 9.0,
+        "vd": "ESE"
+       }
+      },
+      "2026-12-31": {
+       "am": {
+        "h": 0.5,
+        "t": 8.0,
+        "d": "SE",
+        "v": 17.0,
+        "vd": "NNO"
+       },
+       "pm": {
+        "h": 0.55,
+        "t": 9.0,
+        "d": "SE",
+        "v": 2.0,
+        "vd": "SE"
+       }
+      },
+      "2027-01-01": {
+       "am": {
+        "h": 0.7,
+        "t": 7.0,
+        "d": "SSE",
+        "v": 8.0,
+        "vd": "SSO"
+       },
+       "pm": {
+        "h": 0.65,
+        "t": 7.0,
+        "d": "SSE",
+        "v": 11.0,
+        "vd": "S"
+       }
+      },
+      "2027-01-02": {
+       "am": {
+        "h": 0.9,
+        "t": 9.0,
+        "d": "SSE",
+        "v": 5.0,
+        "vd": "L"
+       },
+       "pm": {
+        "h": 0.85,
+        "t": 9.0,
+        "d": "SSE",
+        "v": 11.0,
+        "vd": "SSE"
+       }
+      }
+     },
+     "local": true
+    },
+    {
+     "fonte": "Tábua de Marés (Bertioga)",
+     "url": "https://tabuademares.com/br/so-paulo/bertioga/previsao/ondas",
+     "emitida": "2026-12-27",
+     "dias": {
+      "2026-12-28": {
+       "am": {
+        "h": 0.6,
+        "d": "SSE"
+       },
+       "pm": {
+        "h": 0.7,
+        "d": "S"
+       }
+      },
+      "2026-12-29": {
+       "am": {
+        "h": 0.8,
+        "d": "SSE"
+       },
+       "pm": {
+        "h": 0.8,
+        "d": "SSE"
+       }
+      },
+      "2026-12-30": {
+       "am": {
+        "h": 0.7,
+        "d": "SSE"
+       },
+       "pm": {
+        "h": 0.7,
+        "d": "SSE"
+       }
+      },
+      "2026-12-31": {
+       "am": {
+        "h": 0.7,
+        "d": "SE"
+       },
+       "pm": {
+        "h": 0.7,
+        "d": "ESE"
+       }
+      },
+      "2027-01-01": {
+       "am": {
+        "h": 1.0,
+        "d": "S"
+       },
+       "pm": {
+        "h": 0.9,
+        "d": "SSE"
+       }
+      },
+      "2027-01-02": {
+       "am": {
+        "h": 1.2,
+        "d": "SSE"
+       },
+       "pm": {
+        "h": 1.1,
+        "d": "S"
+       }
+      }
+     }
+    },
+    {
+     "fonte": "Windfinder (Bertioga)",
+     "url": "https://pt.windfinder.com/forecast/bertioga",
+     "emitida": "2026-12-27 07h34",
+     "dias": {
+      "2026-12-28": {
+       "am": {
+        "h": 0.6,
+        "t": 5.0,
+        "d": "S",
+        "v": 6.0,
+        "vd": "SE"
+       },
+       "pm": {
+        "h": 0.6,
+        "t": 6.0,
+        "d": "S",
+        "v": 9.0,
+        "vd": "SSE"
+       }
+      }
+     }
+    }
+   ],
+   "mare": {
+    "fonte": "Waves",
+    "dias": {
+     "2026-12-27": [
+      {
+       "hora": "05:38",
+       "m": 1.28
+      },
+      {
+       "hora": "11:01",
+       "m": 0.55
+      },
+      {
+       "hora": "16:04",
+       "m": 1.19
+      },
+      {
+       "hora": "23:31",
+       "m": 0.2
+      }
+     ],
+     "2026-12-28": [
+      {
+       "hora": "06:12",
+       "m": 1.15
+      },
+      {
+       "hora": "11:32",
+       "m": 0.59
+      },
+      {
+       "hora": "16:46",
+       "m": 1.15
+      }
+     ],
+     "2026-12-29": [
+      {
+       "hora": "00:19",
+       "m": 0.31
+      },
+      {
+       "hora": "06:53",
+       "m": 1.02
+      },
+      {
+       "hora": "12:19",
+       "m": 0.63
+      },
+      {
+       "hora": "17:36",
+       "m": 1.1
+      }
+     ],
+     "2026-12-30": [
+      {
+       "hora": "01:08",
+       "m": 0.44
+      },
+      {
+       "hora": "07:36",
+       "m": 0.9
+      },
+      {
+       "hora": "13:34",
+       "m": 0.65
+      },
+      {
+       "hora": "19:02",
+       "m": 1.04
+      }
+     ]
+    }
+   },
+   "nota": "No canto direito, mais abrigado, o Waves prevê ondas bem menores: até 0,5 m nestes dias.",
+   "em": "na Riviera",
+   "ideal": {
+    "ondulacao": "Sul e sudeste",
+    "vento": "Norte e noroeste (terral)",
+    "mare": "Funciona em todas; um guia prefere de média a cheia",
+    "obs": "No píer, canto direito, o melhor é sul ou sudeste com vento noroeste ou oeste. No canto esquerdo, leste ou sudeste com vento norte ou noroeste. Com ondulação de leste, cuidado com a correnteza forte perto do píer.",
+    "arco_onda": [
+     135,
+     180
+    ],
+    "arco_vento": [
+     315,
+     0
+    ],
+    "fontes": [
+     {
+      "nome": "WaveLens",
+      "url": "https://wavelens.com.br/spot/riviera"
+     },
+     {
+      "nome": "Previsão do Surf",
+      "url": "https://previsaodosurf.com.br/riviera/"
+     },
+     {
+      "nome": "FeOndas",
+      "url": "http://feondas.blogspot.com/2012/08/riviera-de-sao-lourenco.html"
+     },
+     {
+      "nome": "Mondo",
+      "url": "https://www.mondo.surf/surf-spot/riviera-de-sao-lourenco/guide/12845"
+     }
+    ]
+   },
+   "windguru": {
+    "fonte": "Windguru",
+    "url": "https://www.windguru.cz/7573",
+    "emitida": "2026-12-28 06h30",
+    "dias": {
+     "2026-12-28": {
+      "am": {
+       "v": 4.0,
+       "vd": "SSO"
+      },
+      "pm": {
+       "v": 7.0,
+       "vd": "SE"
+      }
+     },
+     "2026-12-29": {
+      "am": {
+       "v": 4.0,
+       "vd": "N"
+      },
+      "pm": {
+       "v": 6.0,
+       "vd": "SE"
+      }
+     },
+     "2026-12-30": {
+      "am": {
+       "v": 6.0,
+       "vd": "O"
+      },
+      "pm": {
+       "v": 4.0,
+       "vd": "SSE"
+      }
+     },
+     "2026-12-31": {
+      "am": {
+       "v": 9.0,
+       "vd": "NNO"
+      },
+      "pm": {
+       "v": 7.0,
+       "vd": "SO"
+      }
+     },
+     "2027-01-01": {
+      "am": {
+       "v": 6.0,
+       "vd": "SSO"
+      },
+      "pm": {
+       "v": 7.0,
+       "vd": "S"
+      }
+     },
+     "2027-01-02": {
+      "am": {
+       "v": 4.0,
+       "vd": "OSO"
+      },
+      "pm": {
+       "v": 7.0,
+       "vd": "SSE"
+      }
+     }
+    }
+   },
+   "id": "riviera"
+  }
+ ],
+ "mare": {
+  "fonte": "Windguru, Enseada de São Sebastião",
+  "dias": {
+   "2026-12-27": [
+    {
+     "tipo": "baixa",
+     "hora": "23:50",
+     "m": -0.62
+    }
+   ],
+   "2026-12-28": [
+    {
+     "tipo": "alta",
+     "hora": "04:25",
+     "m": 0.25
+    },
+    {
+     "tipo": "baixa",
+     "hora": "06:10",
+     "m": 0.2
+    },
+    {
+     "tipo": "alta",
+     "hora": "07:55",
+     "m": 0.24
+    },
+    {
+     "tipo": "baixa",
+     "hora": "12:15",
+     "m": -0.18
+    },
+    {
+     "tipo": "alta",
+     "hora": "16:05",
+     "m": 0.4
+    }
+   ],
+   "2026-12-29": [
+    {
+     "tipo": "baixa",
+     "hora": "00:35",
+     "m": -0.49
+    },
+    {
+     "tipo": "alta",
+     "hora": "04:55",
+     "m": 0.19
+    },
+    {
+     "tipo": "baixa",
+     "hora": "07:05",
+     "m": 0.11
+    },
+    {
+     "tipo": "alta",
+     "hora": "08:50",
+     "m": 0.15
+    },
+    {
+     "tipo": "baixa",
+     "hora": "12:55",
+     "m": -0.13
+    },
+    {
+     "tipo": "alta",
+     "hora": "16:50",
+     "m": 0.35
+    }
+   ],
+   "2026-12-30": [
+    {
+     "tipo": "baixa",
+     "hora": "01:30",
+     "m": -0.35
+    },
+    {
+     "tipo": "alta",
+     "hora": "05:35",
+     "m": 0.14
+    },
+    {
+     "tipo": "baixa",
+     "hora": "07:55",
+     "m": 0.04
+    },
+    {
+     "tipo": "alta",
+     "hora": "09:45",
+     "m": 0.08
+    },
+    {
+     "tipo": "baixa",
+     "hora": "13:45",
+     "m": -0.1
+    },
+    {
+     "tipo": "alta",
+     "hora": "17:40",
+     "m": 0.28
+    }
+   ],
+   "2026-12-31": [
+    {
+     "tipo": "baixa",
+     "hora": "02:35",
+     "m": -0.23
+    },
+    {
+     "tipo": "alta",
+     "hora": "06:20",
+     "m": 0.09
+    },
+    {
+     "tipo": "baixa",
+     "hora": "08:50",
+     "m": 0.0
+    },
+    {
+     "tipo": "alta",
+     "hora": "10:30",
+     "m": 0.03
+    },
+    {
+     "tipo": "baixa",
+     "hora": "14:55",
+     "m": -0.11
+    },
+    {
+     "tipo": "alta",
+     "hora": "18:45",
+     "m": 0.19
+    },
+    {
+     "tipo": "baixa",
+     "hora": "21:35",
+     "m": 0.09
+    },
+    {
+     "tipo": "alta",
+     "hora": "22:25",
+     "m": 0.1
+    }
+   ],
+   "2027-01-01": [
+    {
+     "tipo": "baixa",
+     "hora": "03:55",
+     "m": -0.16
+    },
+    {
+     "tipo": "alta",
+     "hora": "07:20",
+     "m": 0.05
+    },
+    {
+     "tipo": "baixa",
+     "hora": "09:40",
+     "m": 0.0
+    },
+    {
+     "tipo": "alta",
+     "hora": "11:05",
+     "m": 0.01
+    },
+    {
+     "tipo": "baixa",
+     "hora": "16:20",
+     "m": -0.16
+    },
+    {
+     "tipo": "alta",
+     "hora": "20:30",
+     "m": 0.12
+    },
+    {
+     "tipo": "baixa",
+     "hora": "21:30",
+     "m": 0.12
+    },
+    {
+     "tipo": "alta",
+     "hora": "23:30",
+     "m": 0.15
+    }
+   ],
+   "2027-01-02": [
+    {
+     "tipo": "baixa",
+     "hora": "05:15",
+     "m": -0.16
+    },
+    {
+     "tipo": "alta",
+     "hora": "08:50",
+     "m": 0.05
+    },
+    {
+     "tipo": "baixa",
+     "hora": "10:45",
+     "m": 0.03
+    },
+    {
+     "tipo": "alta",
+     "hora": "11:05",
+     "m": 0.03
+    },
+    {
+     "tipo": "baixa",
+     "hora": "17:30",
+     "m": -0.27
+    }
+   ],
+   "2027-01-03": [
+    {
+     "tipo": "alta",
+     "hora": "00:20",
+     "m": 0.21
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Ondas do Brasil</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a9e2e6" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0a3a49" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ondas">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" type="image/png" href="icone-192.png"><link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04222c);--ink:light-dark(#06303e,#e6f6f8);--mut:light-dark(#45656f,#9dc0c9);--sky:light-dark(#a9e2e6,#0a3a49);--sea:light-dark(#007b96,#0891ab);--deep:light-dark(#005a70,#056277);--hot:light-dark(#d43c12,#ff8560);--line:light-dark(#c9dde1,#1d4653)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+.in{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+p{margin:0;max-width:68ch}a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.mut{color:var(--mut)}.rol{display:flex;gap:6px;overflow-x:auto;padding-block:4px}
+.pil{flex:none;min-height:44px;padding:4px 14px;border:0;border-radius:6px;background:var(--bg);font-weight:600;cursor:pointer}
+.pil[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sky);padding-block:26px 28px}h1{font-size:clamp(34px,6vw,50px)}#sub{margin-top:8px;font-size:17px}
+.topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px 40px}
+@media(max-width:820px){.topo{grid-template-columns:minmax(0,1fr)}}
+#mapa{display:block;width:100%;height:auto;max-height:520px}#mapa g{cursor:pointer}
+form{display:flex;gap:8px;margin-top:16px}input{flex:1;min-height:44px;padding:8px 12px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);font-size:16px}
+#achados button{display:block;width:100%;text-align:left;min-height:44px;margin-top:4px;padding:8px 12px;border:0;border-radius:6px;background:var(--bg);cursor:pointer}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:10px}.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+</style>
+<header><div class="in topo"><div><h1 id="tit">Ondas do Brasil</h1><p id="sub" role="status">Buscando a previsão de todas as praias…</p>
+<div id="dias" class="rol" role="group" aria-label="Dia" style="margin-top:14px"></div>
+<div id="ufs" class="rol" role="group" aria-label="Estado"></div>
+<form id="busca"><input id="q" type="search" placeholder="Buscar praia, ex.: Itamambuca" aria-label="Buscar praia" autocomplete="off"><button class="pil">Buscar</button></form><div id="achados"></div></div>
+<div><svg id="mapa" viewBox="0 0 440 520" role="group" aria-label="Mapa das praias por nota"></svg>
+<div class="leg"><span><i style="background:var(--bg);border:2px solid var(--sea)"></i>Fraco</span><span><i style="background:var(--sea)"></i>Dá para surfar</span><span><i style="background:var(--hot)"></i>Bom ou melhor</span></div></div></div></header>
+<style>
+main{padding-block:32px}h2{font-size:34px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 84px 92px;gap:10px;align-items:center;width:100%;min-height:58px;padding:8px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.r small,.d small{display:block;font-size:13px;color:var(--mut)}.dir{text-align:right;font-weight:600}
+#lista{margin-top:12px;columns:2 420px;column-gap:40px}.r{break-inside:avoid}
+#mais{margin-top:16px;background:var(--sky)}
+#det{scroll-margin-top:12px}.barra{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.barra .pil{background:var(--sky)}.barra .pil[aria-pressed=true]{background:var(--ink)}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:24px}@media(max-width:820px){.g{grid-template-columns:minmax(0,1fr)}}
+h3{font-size:22px;margin-bottom:8px}
+.d{display:grid;grid-template-columns:62px minmax(0,1fr) 96px;gap:10px;align-items:center;width:100%;min-height:56px;padding:6px;border:0;border-radius:6px;background:none;text-align:left;cursor:pointer}
+.d[aria-pressed=true]{background:var(--sky)}.d[aria-pressed=true] small{color:inherit}
+.b{position:relative;display:block;height:18px;background:var(--line);border-radius:9px}.b i{position:absolute;top:0;height:100%;background:var(--sea);border-radius:9px}.b u{position:absolute;top:-4px;width:5px;height:26px;margin-left:-2px;background:var(--hot);border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px 8px 0;border-top:1px solid var(--line);vertical-align:top}th{color:var(--mut)}
+.gr{display:block;width:100%;height:auto}.sec{margin-top:26px}
+.ideal{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;background:var(--sky);border-radius:8px;padding:18px;margin-top:18px}.ideal p{margin-top:10px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}dt{font-weight:600}dd{margin:0}
+@media(max-width:560px){.ideal{grid-template-columns:minmax(0,1fr);gap:8px}.ideal svg{max-width:180px;width:100%;margin:auto}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}}
+select{min-height:44px;padding:6px 10px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);font-size:16px}
+footer{background:var(--deep);color:#fff;padding-block:32px}footer p{margin-top:10px}[hidden]{display:none!important}
+</style>
+<main class="in"><section id="det" hidden></section><section id="rank"><h2 id="rt">Melhores praias</h2><p class="mut" id="rs"></p><div id="lista"></div><button id="mais" class="pil" hidden>Ver todas</button></section></main>
+<footer><div class="in"><h2>Como a leitura é feita</h2>
+<p>A lista do Brasil usa um modelo de ondas e um de vento para comparar as praias entre si. Ao abrir uma praia, o app consulta até quatro modelos de ondas (Météo-France, ECMWF, NOAA e DWD) e três de vento (NOAA, DWD e ECMWF), e mostra a mediana e a faixa entre eles.</p>
+<p>Os modelos preveem mar aberto. A altura na praia é estimada pelo ângulo entre a ondulação e a orientação da praia; ilhas, costões, canais e bancos de areia não entram na conta. Posição e orientação das praias são aproximadas.</p>
+<p>A maré vem de um modelo com zero no nível médio do mar e pode diferir da tábua oficial, sobretudo dentro de baías e canais. Não use para navegação. Confira o mar e as bandeiras dos guarda-vidas antes de entrar.</p>
+<p>Dados: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), a partir de Météo-France/Copernicus Marine, ECMWF, NOAA e DWD. Busca de praias: <a href="https://www.openstreetmap.org/copyright">© colaboradores do OpenStreetMap</a>. Uso pessoal, não comercial.</p></div></footer>
+<script>
+{
+// UF|praia|cidade|lat|lon|direção para onde a praia olha (graus)
+const DADOS=`AP|Goiabal|Calçoene|2.59|-50.84|50
+PA|Atalaia|Salinópolis|-0.59|-47.31|10
+PA|Ajuruteua|Bragança|-0.83|-46.60|30
+PA|Praia da Princesa|Maracanã|-0.58|-47.58|0
+MA|São Marcos|São Luís|-2.48|-44.27|350
+MA|Olho d'Água|São Luís|-2.47|-44.21|0
+MA|Atins|Barreirinhas|-2.57|-42.74|10
+PI|Atalaia|Luís Correia|-2.87|-41.65|10
+PI|Barra Grande|Cajueiro da Praia|-2.90|-41.41|0
+CE|Jericoacoara|Jijoca de Jericoacoara|-2.79|-40.51|330
+CE|Preá|Cruz|-2.81|-40.41|10
+CE|Icaraí de Amontada|Amontada|-3.02|-39.65|30
+CE|Baleia|Itapipoca|-3.14|-39.45|30
+CE|Flecheiras|Trairi|-3.22|-39.27|30
+CE|Lagoinha|Paraipaba|-3.35|-39.05|35
+CE|Taíba|São Gonçalo do Amarante|-3.50|-38.90|40
+CE|Paracuru|Paracuru|-3.40|-39.01|30
+CE|Cumbuco|Caucaia|-3.62|-38.73|45
+CE|Icaraí|Caucaia|-3.68|-38.67|30
+CE|Titanzinho|Fortaleza|-3.70|-38.47|40
+CE|Praia do Futuro|Fortaleza|-3.75|-38.44|70
+CE|Porto das Dunas|Aquiraz|-3.84|-38.39|60
+CE|Morro Branco|Beberibe|-4.15|-38.11|50
+CE|Canoa Quebrada|Aracati|-4.52|-37.70|45
+RN|Tibau|Tibau|-4.83|-37.25|30
+RN|Galinhos|Galinhos|-5.09|-36.27|0
+RN|São Miguel do Gostoso|São Miguel do Gostoso|-5.12|-35.63|10
+RN|Maracajaú|Maxaranguape|-5.41|-35.31|80
+RN|Genipabu|Extremoz|-5.70|-35.20|70
+RN|Ponta Negra|Natal|-5.88|-35.17|85
+RN|Búzios|Nísia Floresta|-6.01|-35.11|85
+RN|Madeiro|Tibau do Sul|-6.22|-35.06|60
+RN|Pipa|Tibau do Sul|-6.23|-35.04|50
+RN|Baía Formosa|Baía Formosa|-6.37|-35.00|60
+PB|Baía da Traição|Baía da Traição|-6.68|-34.93|90
+PB|Intermares|Cabedelo|-7.05|-34.84|90
+PB|Tambaú|João Pessoa|-7.11|-34.82|90
+PB|Coqueirinho|Conde|-7.33|-34.79|100
+PB|Tambaba|Conde|-7.37|-34.80|95
+PE|Itamaracá|Ilha de Itamaracá|-7.75|-34.82|90
+PE|Boa Viagem|Recife|-8.13|-34.90|100
+PE|Paiva|Cabo de Santo Agostinho|-8.27|-34.94|100
+PE|Itapuama|Cabo de Santo Agostinho|-8.30|-34.95|100
+PE|Porto de Galinhas|Ipojuca|-8.50|-35.00|105
+PE|Maracaípe|Ipojuca|-8.53|-35.01|110
+PE|Tamandaré|Tamandaré|-8.76|-35.10|110
+PE|Cacimba do Padre|Fernando de Noronha|-3.85|-32.44|330
+AL|Maragogi|Maragogi|-9.01|-35.22|115
+AL|São Miguel dos Milagres|São Miguel dos Milagres|-9.27|-35.37|125
+AL|Cruz das Almas|Maceió|-9.63|-35.69|125
+AL|Praia do Francês|Marechal Deodoro|-9.77|-35.84|135
+AL|Barra de São Miguel|Barra de São Miguel|-9.84|-35.90|135
+AL|Pontal do Peba|Piaçabuçu|-10.35|-36.30|135
+SE|Atalaia|Aracaju|-10.99|-37.05|130
+SE|Praia do Saco|Estância|-11.44|-37.33|130
+BA|Mangue Seco|Jandaíra|-11.47|-37.36|125
+BA|Costa do Sauípe|Mata de São João|-12.44|-37.92|130
+BA|Praia do Forte|Mata de São João|-12.58|-38.00|130
+BA|Jauá|Camaçari|-12.82|-38.23|140
+BA|Stella Maris|Salvador|-12.94|-38.33|150
+BA|Itapuã|Salvador|-12.95|-38.36|165
+BA|Morro de São Paulo|Cairu|-13.39|-38.91|80
+BA|Barra Grande|Maraú|-13.90|-38.93|90
+BA|Tiririca|Itacaré|-14.29|-38.98|100
+BA|Engenhoca|Itacaré|-14.35|-39.00|100
+BA|Praia do Norte|Ilhéus|-14.73|-39.05|95
+BA|Backdoor|Ilhéus|-14.93|-39.01|95
+BA|Santo André|Santa Cruz Cabrália|-16.24|-39.01|90
+BA|Taperapuã|Porto Seguro|-16.41|-39.05|95
+BA|Trancoso|Porto Seguro|-16.59|-39.09|95
+BA|Praia do Espelho|Porto Seguro|-16.78|-39.14|95
+BA|Corumbau|Prado|-16.89|-39.11|60
+BA|Prado|Prado|-17.34|-39.21|95
+BA|Mucuri|Mucuri|-18.09|-39.55|110
+ES|Itaúnas|Conceição da Barra|-18.42|-39.70|95
+ES|Guriri|São Mateus|-18.74|-39.74|90
+ES|Pontal do Ipiranga|Linhares|-19.20|-39.71|95
+ES|Regência|Linhares|-19.65|-39.82|130
+ES|Barra do Sahy|Aracruz|-19.87|-40.08|110
+ES|Jacaraípe|Serra|-20.15|-40.18|105
+ES|Camburi|Vitória|-20.27|-40.28|140
+ES|Praia da Costa|Vila Velha|-20.33|-40.28|85
+ES|Barra do Jucu|Vila Velha|-20.42|-40.32|110
+ES|Praia d'Ulé|Guarapari|-20.58|-40.42|115
+ES|Praia do Morro|Guarapari|-20.65|-40.49|110
+ES|Iriri|Anchieta|-20.83|-40.69|130
+ES|Marataízes|Marataízes|-21.04|-40.82|105
+RJ|Farol de São Tomé|Campos dos Goytacazes|-22.04|-41.04|110
+RJ|Grussaí|São João da Barra|-21.70|-41.02|90
+RJ|Cavaleiros|Macaé|-22.40|-41.79|115
+RJ|Costazul|Rio das Ostras|-22.53|-41.92|125
+RJ|Geribá|Búzios|-22.78|-41.91|160
+RJ|Praia Brava|Búzios|-22.75|-41.87|90
+RJ|Praia do Forte|Cabo Frio|-22.89|-42.02|120
+RJ|Praia do Foguete|Cabo Frio|-22.93|-42.03|100
+RJ|Praia Grande|Arraial do Cabo|-22.97|-42.04|225
+RJ|Praia Seca|Araruama|-22.94|-42.30|175
+RJ|Itaúna|Saquarema|-22.94|-42.48|160
+RJ|Vila|Saquarema|-22.94|-42.51|180
+RJ|Jaconé|Saquarema|-22.94|-42.64|175
+RJ|Ponta Negra|Maricá|-22.96|-42.69|175
+RJ|Itacoatiara|Niterói|-22.98|-43.03|180
+RJ|Copacabana|Rio de Janeiro|-22.97|-43.18|130
+RJ|Arpoador|Rio de Janeiro|-22.99|-43.19|190
+RJ|Ipanema|Rio de Janeiro|-22.99|-43.20|175
+RJ|Leblon|Rio de Janeiro|-22.99|-43.22|175
+RJ|São Conrado|Rio de Janeiro|-23.00|-43.26|165
+RJ|Barra da Tijuca|Rio de Janeiro|-23.01|-43.35|175
+RJ|Macumba|Rio de Janeiro|-23.03|-43.48|170
+RJ|Prainha|Rio de Janeiro|-23.04|-43.51|140
+RJ|Grumari|Rio de Janeiro|-23.05|-43.52|165
+RJ|Lopes Mendes|Angra dos Reis|-23.17|-44.13|150
+RJ|Praia do Cepilho|Paraty|-23.35|-44.72|110
+RJ|Praia do Sono|Paraty|-23.33|-44.63|150
+SP|Itamambuca|Ubatuba|-23.40|-45.00|130
+SP|Félix|Ubatuba|-23.39|-44.97|150
+SP|Vermelha do Norte|Ubatuba|-23.42|-45.03|110
+SP|Praia Grande|Ubatuba|-23.47|-45.06|150
+SP|Maranduba|Ubatuba|-23.54|-45.22|120
+SP|Massaguaçu|Caraguatatuba|-23.58|-45.33|125
+SP|Martim de Sá|Caraguatatuba|-23.63|-45.38|130
+SP|Bonete|Ilhabela|-23.92|-45.33|190
+SP|Castelhanos|Ilhabela|-23.85|-45.28|100
+SP|Maresias|São Sebastião|-23.79|-45.56|170
+SP|Camburi|São Sebastião|-23.78|-45.65|175
+SP|Baleia|São Sebastião|-23.78|-45.67|175
+SP|Barra do Una|São Sebastião|-23.76|-45.76|170
+SP|Juquehy|São Sebastião|-23.77|-45.73|170
+SP|Boracéia|Bertioga|-23.76|-45.83|165
+SP|Itaguaré|Bertioga|-23.78|-45.97|165
+SP|Riviera de São Lourenço|Bertioga|-23.80|-46.02|160
+SP|Enseada|Bertioga|-23.84|-46.12|160
+SP|Pernambuco|Guarujá|-23.96|-46.18|130
+SP|Pitangueiras|Guarujá|-23.99|-46.25|160
+SP|Tombo|Guarujá|-24.02|-46.27|170
+SP|José Menino|Santos|-23.97|-46.35|180
+SP|Itararé|São Vicente|-23.98|-46.37|170
+SP|Praia Grande|Praia Grande|-24.02|-46.43|150
+SP|Praia do Sonho|Itanhaém|-24.20|-46.80|140
+SP|Peruíbe|Peruíbe|-24.33|-46.99|140
+SP|Juréia|Iguape|-24.66|-47.40|140
+SP|Ilha Comprida|Ilha Comprida|-24.75|-47.54|135
+SP|Marujá|Cananéia|-25.22|-48.01|135
+PR|Encantadas|Ilha do Mel|-25.57|-48.31|130
+PR|Praia de Leste|Pontal do Paraná|-25.70|-48.47|125
+PR|Praia Brava|Matinhos|-25.82|-48.53|110
+PR|Brejatuba|Guaratuba|-25.90|-48.57|105
+SC|Itapoá|Itapoá|-26.12|-48.60|85
+SC|Prainha|São Francisco do Sul|-26.24|-48.49|110
+SC|Praia Grande|São Francisco do Sul|-26.27|-48.53|120
+SC|Barra Velha|Barra Velha|-26.63|-48.68|90
+SC|Navegantes|Navegantes|-26.88|-48.64|90
+SC|Atalaia|Itajaí|-26.91|-48.64|90
+SC|Praia Brava|Itajaí|-26.95|-48.63|90
+SC|Balneário Camboriú|Balneário Camboriú|-26.99|-48.63|85
+SC|Quatro Ilhas|Bombinhas|-27.15|-48.48|60
+SC|Mariscal|Bombinhas|-27.19|-48.50|100
+SC|Praia Brava|Florianópolis|-27.40|-48.41|70
+SC|Santinho|Florianópolis|-27.46|-48.38|90
+SC|Moçambique|Florianópolis|-27.50|-48.40|100
+SC|Barra da Lagoa|Florianópolis|-27.57|-48.42|70
+SC|Praia Mole|Florianópolis|-27.60|-48.43|110
+SC|Joaquina|Florianópolis|-27.63|-48.45|135
+SC|Campeche|Florianópolis|-27.68|-48.48|115
+SC|Matadeiro|Florianópolis|-27.75|-48.50|85
+SC|Guarda do Embaú|Palhoça|-27.90|-48.59|90
+SC|Gamboa|Garopaba|-27.95|-48.62|90
+SC|Silveira|Garopaba|-28.04|-48.60|110
+SC|Ferrugem|Garopaba|-28.08|-48.63|100
+SC|Praia do Rosa|Imbituba|-28.13|-48.64|105
+SC|Praia da Vila|Imbituba|-28.24|-48.65|110
+SC|Itapirubá|Imbituba|-28.34|-48.70|120
+SC|Mar Grosso|Laguna|-28.48|-48.76|110
+SC|Cardoso|Laguna|-28.60|-48.81|140
+SC|Rincão|Balneário Rincão|-28.83|-49.23|140
+SC|Balneário Gaivota|Balneário Gaivota|-29.16|-49.58|130
+RS|Praia da Guarita|Torres|-29.36|-49.74|120
+RS|Praia Grande|Torres|-29.33|-49.71|120
+RS|Capão da Canoa|Capão da Canoa|-29.76|-50.01|115
+RS|Atlântida|Xangri-lá|-29.78|-50.03|115
+RS|Tramandaí|Tramandaí|-29.98|-50.12|110
+RS|Cidreira|Cidreira|-30.18|-50.19|105
+RS|Mostardas|Mostardas|-31.18|-50.81|120
+RS|Cassino|Rio Grande|-32.19|-52.15|140
+RS|Hermenegildo|Santa Vitória do Palmar|-33.67|-53.26|120`;
+const GUIA={'SP-Juquehy':{o:'Sul e sudeste',v:'Norte (terral); noroeste e nordeste também servem',t:'De 1,2 a 2,1 m, com mais de 10 s',m:'Média, segundo um guia; outros dizem que funciona em todas',ao:[135,180],av:[315,45]},
+'SP-Baleia':{o:'Sul e sudeste',v:'Quadrante norte (terral)',t:'Acima de 1,2 m, com 8 a 13 s',m:'Qualquer uma',ao:[135,180],av:[315,45]},
+'SP-Riviera de São Lourenço':{o:'Sul e sudeste',v:'Norte e noroeste (terral)',m:'Funciona em todas; um guia prefere de média a cheia',ao:[135,180],av:[315,0]}};
+const NOMEUF={AP:'Amapá',PA:'Pará',MA:'Maranhão',PI:'Piauí',CE:'Ceará',RN:'Rio Grande do Norte',PB:'Paraíba',PE:'Pernambuco',AL:'Alagoas',SE:'Sergipe',BA:'Bahia',ES:'Espírito Santo',RJ:'Rio de Janeiro',SP:'São Paulo',PR:'Paraná',SC:'Santa Catarina',RS:'Rio Grande do Sul'};
+const PRAIAS=DADOS.split('\n').map((l,i)=>{const[uf,nome,cid,la,lo,f]=l.split('|');return{i,uf,nome,cid,la:+la,lo:+lo,face:+f,id:uf+'-'+nome+'-'+cid,g:GUIA[uf+'-'+nome]}});
+const ONDAS=[['Météo-France','meteofrance_wave'],['ECMWF','ecmwf_wam025'],['NOAA','ncep_gfswave025'],['DWD','gwam']],VENTOS=[['NOAA','gfs_seamless'],['DWD','icon_seamless'],['ECMWF','ecmwf_ifs025']];
+const MAR='https://marine-api.open-meteo.com/v1/marine?',AR='https://api.open-meteo.com/v1/forecast?';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R='N NNE NE ENE L ESE SE SSE S SSO SO OSO O ONO NO NNO'.split(' '),EXT=['norte','norte-nordeste','nordeste','leste-nordeste','leste','leste-sudeste','sudeste','sul-sudeste','sul','sul-sudoeste','sudoeste','oeste-sudoeste','oeste','oeste-noroeste','noroeste','norte-noroeste'];
+const nd=a=>((a%360)+360)%360,rosa=a=>R[Math.round(nd(a)/22.5)%16],dif=(a,b)=>Math.abs(((a-b+540)%360)-180),num=(x,c=1)=>x==null?'–':x.toFixed(c).replace('.',','),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const ok=x=>typeof x==='number'&&isFinite(x),med=a=>{a=a.filter(ok).sort((x,y)=>x-y);const n=a.length;return n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):null};
+const angm=a=>{a=a.filter(ok);if(!a.length)return null;let x=0,y=0;a.forEach(d=>{x+=Math.sin(d*Math.PI/180);y+=Math.cos(d*Math.PI/180)});return nd(Math.atan2(x,y)*180/Math.PI)};
+const dia=(k,o)=>new Date(k+'T12:00:00').toLocaleDateString('pt-BR',o||{weekday:'short',day:'numeric'}).replace('.','');
+const guarda=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},le=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let favs=le('favs',PRAIAS.filter(p=>p.g).map(p=>p.id)),uf='BR',sel=null,DIAS=[],praia=null,det={},todas=false,pedido=0;
+
+async function pega(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(u,{signal:c.signal});const j=await r.json();if(!r.ok||j.error)throw new Error(j.reason||'HTTP '+r.status);return j}finally{clearTimeout(t)}}
+// quanto da ondulação de mar aberto chega à praia
+const chega=(d,face)=>{if(!ok(d)||!ok(face))return 1;const a=dif(d,face);return a<=45?1:a<=90?1-(a-45)/90:a<=130?.5-(a-90)/100:.1};
+function nota(h,t,v,vd,face){
+  if(!ok(h))return null;
+  const hs=h<=1.2?clamp(h-.2,0,1):h<=2.2?1:clamp(1-(h-2.2)/2,.2,1),ts=clamp(((t??8)-5)/8,0,1);let ws=.6;
+  if(ok(v)){if(v<6)ws=.9;else if(ok(vd)&&ok(face)){const a=dif(vd,face);ws=a>120?clamp(1-(v-25)/35,.2,1):a<60?clamp(1-v/25,0,1):clamp(1-v/38,.1,1)}else ws=clamp(1-v/40,.1,1)}
+  return 10*hs*(.35+.35*ts+.3*ws);
+}
+const palavra=n=>n<2?'Muito fraco':n<4?'Fraco':n<6?'Dá para surfar':n<8?'Bom':'Muito bom';
+const tipoV=(vd,f)=>{if(!ok(vd)||!ok(f))return'';const a=dif(vd,f);return a>120?'terral':a<60?'maral':'lateral'};
+const PER=[['09','manhã'],['15','tarde']];
+const doModelo=(j,k,h)=>{const i=j.hourly.time.indexOf(k+'T'+h+':00');return i<0?null:{h:j.hourly.wave_height?.[i],t:j.hourly.wave_period?.[i],d:j.hourly.wave_direction?.[i],v:j.hourly.wind_speed_10m?.[i],vd:j.hourly.wind_direction_10m?.[i],raj:j.hourly.wind_gusts_10m?.[i]}};
+function leitura(p,ms,vs,k){
+  return PER.map(([h,per])=>{
+    const O=ms.map(m=>({n:m.n,x:doModelo(m.j,k,h)})).filter(o=>ok(o.x?.h)),V=vs.map(m=>({n:m.n,x:doModelo(m.j,k,h)})).filter(o=>ok(o.x?.v));
+    if(!O.length)return null;
+    const hp=O.map(o=>o.x.h*chega(o.x.d,p.face)),alt=med(hp),t=med(O.map(o=>o.x.t)),d=angm(O.map(o=>o.x.d)),v=med(V.map(o=>o.x.v)),vd=angm(V.map(o=>o.x.vd));
+    return{k,per,O,V,mar:med(O.map(o=>o.x.h)),h:alt,lo:Math.min(...hp),hi:Math.max(...hp),t,d,v,vd,raj:med(V.map(o=>o.x.raj)),nota:nota(alt,t,v,vd,p.face)};
+  }).filter(Boolean).sort((a,b)=>b.nota-a.nota);
+}
+const geral=(p,k)=>p.m?leitura(p,[{n:'',j:p.m}],p.a?[{n:'',j:p.a}]:[],k)[0]:null;
+
+async function carrega(){
+  $('sub').textContent='Buscando a previsão de todas as praias…';
+  const ll=`latitude=${PRAIAS.map(p=>p.la).join()}&longitude=${PRAIAS.map(p=>p.lo).join()}&timezone=auto&forecast_days=7`;
+  const [m,a]=await Promise.allSettled([pega(MAR+ll+'&cell_selection=sea&hourly=wave_height,wave_period,wave_direction'),pega(AR+ll+'&hourly=wind_speed_10m,wind_direction_10m')]);
+  if(m.status!=='fulfilled'){
+    $('tit').textContent='Não consegui buscar a previsão';
+    $('sub').innerHTML='Confira a internet. Se ela estiver boa, o serviço de previsão pode estar fora do ar por alguns minutos. <button class="pil" id="dnv">Tentar de novo</button>';return}
+  const L=[].concat(m.value),A=a.status==='fulfilled'?[].concat(a.value):[];
+  PRAIAS.forEach((p,i)=>{p.m=L[i];p.a=A[i]});
+  DIAS=[...new Set(L[0].hourly.time.map(t=>t.slice(0,10)))];
+  // depois das 16h, a leitura de hoje já passou
+  const ag=new Date(),hj=ag.getFullYear()+'-'+String(ag.getMonth()+1).padStart(2,'0')+'-'+String(ag.getDate()).padStart(2,'0');DIAS=DIAS.filter(k=>k>hj||(k===hj&&ag.getHours()<16));
+  sel=DIAS[0];desenha();
+}
+const vis=()=>PRAIAS.filter(p=>uf==='BR'||(uf==='FAV'?favs.includes(p.id):p.uf===uf));
+function desenha(){
+  if(!DIAS.length)return;
+  $('dias').innerHTML=DIAS.map(k=>`<button class="pil" data-k="${k}" aria-pressed="${k===sel}">${dia(k)}</button>`).join('');
+  $('ufs').innerHTML=[['BR','Brasil'],['FAV','Favoritas'],...Object.keys(NOMEUF).reverse().map(u=>[u,u])].map(([u,n])=>`<button class="pil" data-uf="${u}" aria-pressed="${u===uf}" ${NOMEUF[u]?`aria-label="${NOMEUF[u]}"`:''}>${n}</button>`).join('');
+  const T=vis().map(p=>({p,r:geral(p,sel)})).filter(o=>o.r).sort((a,b)=>b.r.nota-a.r.nota),onde=uf==='BR'?'no Brasil':uf==='FAV'?'nas favoritas':'em '+NOMEUF[uf];
+  if(T.length){const{p,r}=T[0];$('tit').textContent=`Melhor ${onde}: ${p.nome}`;
+    $('sub').textContent=`${p.cid}, ${p.uf}, ${dia(sel,{weekday:'long',day:'numeric'})}, ${r.per}: cerca de ${num(r.h)} m na praia, ${num(r.t,0)} s, ondulação de ${rosa(r.d)}${ok(r.v)?`, vento de ${num(r.v,0)} km/h ${tipoV(r.vd,p.face)}`:''}. Nota ${num(r.nota)}.`}
+  else{$('tit').textContent=uf==='FAV'?'Nenhuma favorita ainda':'Sem previsão para este dia';$('sub').textContent=uf==='FAV'?'Abra uma praia e toque em Favoritar.':''}
+  $('rt').textContent=`Praias ${onde}, da melhor para a pior`;$('rs').textContent=`${T.length} praias. Altura estimada na praia, no melhor período do dia.`;
+  const N=todas?T.length:20;
+  $('lista').innerHTML=T.slice(0,N).map(({p,r})=>`<button class="r" data-p="${p.i}"><span><b>${esc(p.nome)}</b><small>${esc(p.cid)}, ${p.uf}</small></span><span>${num(r.h)} m<small>${num(r.t,0)} s ${rosa(r.d)}</small></span><span class="dir">Nota ${num(r.nota)}<small>${palavra(r.nota)}</small></span></button>`).join('');
+  $('mais').hidden=T.length<=N;$('mais').textContent=`Ver todas as ${T.length}`;mapa(T);
+}
+function mapa(T){
+  let q=T.filter(o=>o.p.lo<-34);if(!q.length)q=T;
+  let x0=Math.min(...q.map(o=>o.p.lo)),x1=Math.max(...q.map(o=>o.p.lo)),y0=Math.min(...q.map(o=>o.p.la)),y1=Math.max(...q.map(o=>o.p.la));
+  const W=440,H=520,s=Math.min(330/Math.max(x1-x0,.3),440/Math.max(y1-y0,.3)),cx=(x0+x1)/2,cy=(y0+y1)/2,X=v=>W/2+(v-cx)*s,Y=v=>H/2-(v-cy)*s;
+  if(!T.length){$('mapa').innerHTML='';return}
+  // liga as praias na ordem do litoral
+  const lin=uf==='FAV'?'':`<path d="M${PRAIAS.filter(p=>q.some(o=>o.p===p)).map(p=>X(p.lo).toFixed(1)+' '+Y(p.la).toFixed(1)).join('L')}" fill="none" stroke="var(--bg)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const usados=[],rot=[];q.slice(0,12).forEach(({p,r})=>{const x=X(p.lo),y=Y(p.la);if(rot.length<4&&!usados.some(u=>Math.abs(u-y)<24)){usados.push(y);const e=x>W*.55;rot.push(`<text x="${e?x-14:x+14}" y="${y+5}" text-anchor="${e?'end':'start'}" font-size="15" font-weight="600" fill="var(--ink)" stroke="var(--sky)" stroke-width="4" paint-order="stroke">${esc(p.nome.length>18?p.nome.slice(0,17)+'…':p.nome)}</text>`)}});
+  $('mapa').innerHTML=lin+[...q].reverse().map(({p,r})=>{const n=r.nota,c=n>=6?'var(--hot)':n>=4?'var(--sea)':'var(--bg)';return`<g data-p="${p.i}"><title>${esc(p.nome)}, ${esc(p.cid)}: nota ${num(n)}</title><circle cx="${X(p.lo).toFixed(1)}" cy="${Y(p.la).toFixed(1)}" r="14" fill="transparent"/><circle cx="${X(p.lo).toFixed(1)}" cy="${Y(p.la).toFixed(1)}" r="${n>=6?7:5.5}" fill="${c}" stroke="${n>=4?'var(--bg)':'var(--sea)'}" stroke-width="1.5"/></g>`}).join('')+rot.join('');
+}
+async function abre(p){
+  praia=p;det={ms:[],vs:[],mare:null,falhas:[],pronto:false};const meu=++pedido;$('det').hidden=false;pinta();$('det').scrollIntoView({block:'start'});
+  const ll=`latitude=${p.la}&longitude=${p.lo}&timezone=auto&forecast_days=7`,H='&hourly=';
+  const T=[...ONDAS.map(([n,m])=>pega(MAR+ll+'&cell_selection=sea&models='+m+H+'wave_height,wave_period,wave_direction').then(j=>j.hourly?.wave_height?.some(ok)?['ms',{n,j}]:Promise.reject(),).catch(()=>['f','ondas '+n])),
+    ...VENTOS.map(([n,m])=>pega(AR+ll+'&models='+m+H+'wind_speed_10m,wind_direction_10m,wind_gusts_10m').then(j=>j.hourly?.wind_speed_10m?.some(ok)?['vs',{n,j}]:Promise.reject()).catch(()=>['f','vento '+n])),
+    pega(MAR+ll+'&cell_selection=sea'+H+'sea_level_height_msl,sea_surface_temperature').then(j=>['mare',j]).catch(()=>['f','maré'])];
+  const res=await Promise.all(T);if(meu!==pedido)return;
+  res.forEach(([k,v])=>{if(k==='f')det.falhas.push(v);else if(k==='mare')det.mare=v;else det[k].push(v)});
+  if(!det.ms.length&&p.m)det.ms=[{n:'Modelo da lista',j:p.m}];
+  if(!DIAS.length&&det.ms[0])DIAS=[...new Set(det.ms[0].j.hourly.time.map(t=>t.slice(0,10)))];sel??=DIAS[0];
+  det.pronto=true;pinta();
+}
+function rosaSvg(ao,av){
+  const P=(a,r)=>{const t=a*Math.PI/180;return(100+r*Math.sin(t)).toFixed(1)+' '+(100-r*Math.cos(t)).toFixed(1)},lim=v=>[v[0],v[1]<v[0]?v[1]+360:v[1]];
+  const arco=(v,c,t)=>{const[a,b]=lim(v),q=P((a+b)/2,43).split(' ');return`<path d="M100 100L${P(a-11,70)}A70 70 0 ${b-a+22>180?1:0} 1 ${P(b+11,70)}Z" fill="${c}"/><text x="${q[0]}" y="${+q[1]+5}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--bg)">${t}</text>`};
+  return`<svg viewBox="0 0 200 200" role="img" aria-label="Direções ideais de ondulação e vento"><circle cx="100" cy="100" r="70" fill="var(--bg)"/>${arco(ao,'var(--sea)','Onda')}${arco(av,'var(--hot)','Vento')}${[['N',0],['L',90],['S',180],['O',270]].map(([t,a])=>{const q=P(a,86).split(' ');return`<text x="${q[0]}" y="${+q[1]+5}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">${t}</text>`}).join('')}</svg>`;
+}
+function ideal(p){
+  if(!ok(p.face))return`<div class="ideal" style="grid-template-columns:minmax(0,1fr)"><div><h3>Quando funciona melhor</h3><p>Diga para que lado a praia olha (de costas para a areia) e eu estimo a melhor ondulação e o melhor vento.</p><p><label for="face">A praia olha para </label><select id="face"><option value="">escolha</option>${EXT.map((e,i)=>i%2?'':`<option value="${i*22.5}">${e}</option>`).join('')}</select></p></div></div>`;
+  const f=p.face,g=p.g,ao=g?g.ao:[nd(f-30),nd(f+30)],av=g?g.av:[nd(f+150),nd(f+210)];
+  const junto=v=>`de ${EXT[Math.round(nd(v[0])/22.5)%16]} a ${EXT[Math.round(nd(v[1])/22.5)%16]}`;
+  const l=g?[['Ondulação',g.o],['Vento',g.v],['Tamanho e período',g.t],['Maré',g.m]]:[['Ondulação',junto(ao)],['Vento',junto(av)+' (terral)']];
+  return`<div class="ideal">${rosaSvg(ao,av)}<div><h3>Quando funciona melhor</h3><dl>${l.filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b[0].toUpperCase()+b.slice(1))}</dd>`).join('')}</dl><p>${g?'Segundo guias de surf. Vale para qualquer dia.':'Estimativa pela orientação da praia, não por guia de surf. Vale para qualquer dia.'}</p></div></div>`;
+}
+function extremos(j){
+  const t=j.hourly.time,y=j.hourly.sea_level_height_msl||[],o=[];
+  for(let i=1;i<y.length-1;i++){const a=y[i-1],b=y[i],c=y[i+1];if(![a,b,c].every(ok))continue;const alta=b>=a&&b>c,baixa=b<=a&&b<c;if(!alta&&!baixa)continue;const den=a-2*b+c,dx=den?clamp(.5*(a-c)/den,-.5,.5):0;o.push({alta,h:i+dx,m:b-.25*(a-c)*dx,k:null})}
+  return o.map(e=>{const min=Math.round(e.h*60),k=t[Math.floor(min/1440)*24]?.slice(0,10);return{...e,k,hora:String(Math.floor(min/60)%24).padStart(2,'0')+':'+String(min%60).padStart(2,'0'),x:(min%1440)/1440}}).filter(e=>e.k);
+}
+function mareSvg(){
+  const j=det.mare,y=j?.hourly?.sea_level_height_msl;if(!y?.some(ok))return'<p class="mut">A maré não respondeu para este ponto.</p>';
+  const i0=j.hourly.time.indexOf(sel+'T00:00'),v=[];for(let i=0;i<=24;i++)if(ok(y[i0+i]))v.push([i/24*400,y[i0+i]]);if(v.length<3)return'<p class="mut">Sem maré para este dia.</p>';
+  const a=Math.min(...v.map(q=>q[1])),b=Math.max(...v.map(q=>q[1])),Y=m=>104-(m-a)/((b-a)||1)*66,E=extremos(j).filter(e=>e.k===sel);
+  const l='M'+v.map((q,i)=>{const f=n=>n.toFixed(1),y=Y(q[1]);if(!i)return q[0]+' '+f(y);const p=v[i-1],o=v[i-2]||p,n=v[i+1]||q;return`C${f(p[0]+(q[0]-o[0])/6)} ${f(Y(p[1])+(y-Y(o[1]))/6)} ${f(q[0]-(n[0]-p[0])/6)} ${f(y-(Y(n[1])-Y(p[1]))/6)} ${f(q[0])} ${f(y)}`}).join('');
+  let ux=-99;const rot=E.map(e=>{const x=e.x*400,tx=clamp(x,24,376),mostra=tx-ux>=48;if(mostra)ux=tx;return`<circle cx="${x}" cy="${Y(e.m)}" r="5" fill="var(--hot)"/>${mostra?`<text x="${tx}" y="${Y(e.m)-12}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">${num(e.m)} m</text><text x="${tx}" y="142" text-anchor="middle" font-size="14" fill="var(--ink)">${e.hora}</text>`:''}`}).join('');
+  return`<svg class="gr" viewBox="0 0 400 150" role="img" aria-label="Curva da maré"><path d="${l}L400 122L0 122Z" fill="var(--sky)"/><path d="${l}" fill="none" stroke="var(--sea)" stroke-width="3"/>${rot}</svg><p>${E.map(e=>`${e.alta?'alta':'baixa'} ${e.hora} (${num(e.m,2)} m)`).join(', ')}</p>`;
+}
+function horas(p){
+  const J=det.ms.map(m=>({j:m.j,i:m.j.hourly.time.indexOf(sel+'T00:00')})).filter(o=>o.i>=0),v=[];
+  for(let h=0;h<24;h++){const z=J.map(o=>{const H=o.j.hourly;return ok(H.wave_height[o.i+h])?H.wave_height[o.i+h]*chega(H.wave_direction?.[o.i+h],p.face):null}).filter(ok);if(z.length)v.push({h,m:med(z),a:Math.min(...z),b:Math.max(...z)})}
+  if(v.length<2)return'';const mx=Math.max(1,...v.map(q=>q.b))*1.1,X=h=>34+h/23*360,Y=m=>126-m/mx*112;
+  return`<svg class="gr" viewBox="0 0 400 150" role="img" aria-label="Altura na praia hora a hora"><path d="M${v.map(q=>X(q.h)+' '+Y(q.b)).join('L')}L${[...v].reverse().map(q=>X(q.h)+' '+Y(q.a)).join('L')}Z" fill="var(--sky)"/><path d="M${v.map(q=>X(q.h)+' '+Y(q.m)).join('L')}" fill="none" stroke="var(--sea)" stroke-width="3"/>${[0,mx/2.2,mx/1.1].map(m=>`<text x="28" y="${Y(m)+5}" text-anchor="end" font-size="13" fill="var(--mut)">${num(m)}</text>`).join('')}${[0,6,12,18].map(h=>`<text x="${X(h)}" y="145" font-size="13" text-anchor="middle" fill="var(--mut)">${h}h</text>`).join('')}</svg><p class="mut">Metros na praia. Linha: mediana. Faixa: menor e maior modelo.</p>`;
+}
+function pinta(){
+  const p=praia,f=favs.includes(p.id);let c='<p role="status">Consultando os modelos para esta praia…</p>';
+  if(det.pronto){
+    const D=DIAS.map(k=>leitura(p,det.ms,det.vs,k)[0]).filter(Boolean),mx=Math.max(1.5,...D.map(r=>r.hi)),H=leitura(p,det.ms,det.vs,sel).sort((a,b)=>a.per<b.per?-1:1);
+    if(!D.length)c='<p>Nenhum modelo de ondas respondeu para este ponto. Tente de novo em alguns minutos ou escolha um ponto mais perto do mar aberto.</p>';
+    else{const i=det.mare?.hourly?.time.indexOf(sel+'T12:00'),ag=i>=0?det.mare.hourly.sea_surface_temperature?.[i]:null,nv=det.vs.length;
+    c=`<div class="g"><div><h3>Próximos dias</h3>${D.map(r=>`<button class="d" data-k="${r.k}" aria-pressed="${r.k===sel}"><span><b>${dia(r.k)}</b><small>${r.per}</small></span><span><span class="b"><i style="left:${r.lo/mx*100}%;width:${Math.max(3,(r.hi-r.lo)/mx*100)}%"></i><u style="left:${r.h/mx*100}%"></u></span><small style="margin-top:6px">${num(r.lo)} a ${num(r.hi)} m, ${r.O.length<2?'só um modelo':r.hi-r.lo<=.3?'modelos de acordo':r.hi-r.lo<=.6?'modelos divergem um pouco':'modelos divergem muito'}</small></span><span class="dir">Nota ${num(r.nota)}<small>${palavra(r.nota)}</small></span></button>`).join('')}
+    <div class="sec"><h3>Hora a hora: ${dia(sel,{weekday:'long',day:'numeric'})}</h3>${horas(p)}</div></div>
+    <div><h3>O que cada modelo diz</h3><table><thead><tr><th>Ondas, mar aberto</th>${H.map(r=>`<th>${r.per[0].toUpperCase()+r.per.slice(1)}</th>`).join('')}</tr></thead><tbody>${det.ms.map(m=>`<tr><td>${m.n}</td>${H.map(r=>{const x=r.O.find(o=>o.n===m.n)?.x;return`<td>${x?`${num(x.h)} m ${ok(x.d)?rosa(x.d):''}, ${num(x.t,0)} s`:'–'}</td>`}).join('')}</tr>`).join('')}</tbody></table>
+    ${nv?`<table class="sec"><thead><tr><th>Vento, km/h</th>${H.map(r=>`<th>${r.per[0].toUpperCase()+r.per.slice(1)}</th>`).join('')}</tr></thead><tbody>${det.vs.map(m=>`<tr><td>${m.n}</td>${H.map(r=>{const x=r.V.find(o=>o.n===m.n)?.x;return`<td>${x?`${num(x.v,0)} ${ok(x.vd)?rosa(x.vd):''}${ok(x.raj)?`, rajada ${num(x.raj,0)}`:''}`:'–'}</td>`}).join('')}</tr>`).join('')}</tbody></table>`:''}
+    ${H.map(r=>ok(r.v)?`<p style="margin-top:8px">Vento da ${r.per}: ${num(r.v,0)} km/h de ${rosa(r.vd)}${tipoV(r.vd,p.face)?', '+tipoV(r.vd,p.face):''}.</p>`:'').join('')}${ok(ag)?`<p style="margin-top:8px">Água: ${num(ag,0)} °C.</p>`:''}
+    <div class="sec"><h3>Maré</h3>${mareSvg()}</div>${det.falhas.length?`<p class="mut sec">Não responderam: ${det.falhas.join(', ')}.</p>`:''}</div></div>`}
+  }
+  $('det').innerHTML=`<div class="barra"><button class="pil" id="volta">Voltar à lista</button><button class="pil" id="fav" aria-pressed="${f}">${f?'Favorita':'Favoritar'}</button></div><h2>${esc(p.nome)}</h2><p class="mut">${esc(p.cid)}${p.uf?', '+p.uf:''}</p>${ideal(p)}${c}<hr style="border:0;border-top:1px solid var(--line);margin:36px 0">`;
+}
+const semAc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+let achou=[];
+function mostra(L,extra){achou=L;$('achados').innerHTML=L.map((p,i)=>`<button data-a="${i}"><b>${esc(p.nome)}</b> <span class="mut">${esc(p.cid)}${p.uf?', '+p.uf:''}</span></button>`).join('')+(extra||'')}
+const local=q=>PRAIAS.filter(p=>semAc(p.nome+' '+p.cid).includes(q)).slice(0,8);
+$('q').addEventListener('input',()=>{const q=semAc($('q').value);mostra(q.length<2?[]:local(q))});
+$('busca').addEventListener('submit',async e=>{e.preventDefault();const t=$('q').value.trim(),q=semAc(t);if(q.length<2)return;const L=local(q);mostra(L,'<p>Buscando em todo o litoral…</p>');
+  try{const j=await pega('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=br&limit=10&accept-language=pt-BR&addressdetails=1&q='+encodeURIComponent(/praia/i.test(t)?t:'Praia '+t));
+    const N=j.filter(x=>x.type==='beach'||/praia|balne/i.test(x.name||'')).map(x=>({i:-1,id:'osm-'+x.osm_id,uf:(x.address?.['ISO3166-2-lvl4']||'').slice(3),nome:x.name||t,cid:x.address?.city||x.address?.town||x.address?.municipality||x.address?.village||'',la:+x.lat,lo:+x.lon,face:null})).filter(n=>ok(n.la)&&ok(n.lo)&&!L.some(p=>Math.hypot(p.la-n.la,p.lo-n.lo)<.03));
+    mostra([...L,...N],L.length+N.length?'':'<p>Nenhuma praia com esse nome. Tente com a cidade junto, ex.: “Praia Brava Ubatuba”.</p>')}
+  catch{mostra(L,'<p>A busca por outras praias não respondeu. Só apareceram as da lista do app.</p>')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-uf],[data-p],[data-a],#mais,#volta,#fav,#dnv');if(!b)return;const d=b.dataset;
+  if(d.k){const pai=b.closest('#dias');sel=d.k;desenha();if(praia)pinta();document.querySelector(`${pai?'#dias':'#det'} [data-k="${sel}"]`)?.focus({preventScroll:true})}
+  else if(d.uf){uf=d.uf;todas=false;desenha();document.querySelector(`[data-uf="${uf}"]`)?.focus({preventScroll:true})}
+  else if(d.p)abre(PRAIAS[+d.p]);
+  else if(d.a){const p=achou[+d.a];$('q').value='';mostra([]);abre(p)}
+  else if(b.id==='mais'){todas=true;desenha()}
+  else if(b.id==='volta'){history.replaceState(null,'',location.pathname);praia=null;pedido++;$('det').hidden=true;$('rank').scrollIntoView()}
+  else if(b.id==='fav'){const id=praia.id;if(praia.i<0){praia.i=PRAIAS.length;PRAIAS.push(praia);const ex=le('extras',[]);guarda('extras',[...ex.filter(x=>x.id!==id),{id,uf:praia.uf,nome:praia.nome,cid:praia.cid,la:praia.la,lo:praia.lo,face:praia.face}]);praia.m=det.ms[0]?.j;praia.a=det.vs[0]?.j}favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];guarda('favs',favs);pinta();desenha()}
+  else if(b.id==='dnv')carrega()});
+document.addEventListener('change',e=>{if(e.target.id==='face'&&e.target.value!==''){praia.face=+e.target.value;const ex=le('extras',[]),x=ex.find(x=>x.id===praia.id);if(x){x.face=praia.face;guarda('extras',ex)}pinta();desenha()}});
+le('extras',[]).filter(x=>favs.includes(x.id)&&ok(x.la)&&ok(x.lo)).forEach(x=>PRAIAS.push({...x,i:PRAIAS.length}));
+const doHash=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}const p=h&&PRAIAS.find(p=>p.id.startsWith(h+'-'));if(p)abre(p)};
+carrega().then(doHash);addEventListener('hashchange',doHash);
+}
+</script><div id="instala" hidden></div><nav class="abas" aria-label="Seções"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg>Favoritas</a><a href="brasil.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c4 0 5-9 11-9 4 0 5 4 2 4.500M2 20h20M11 14c1 2 4 3 11 3"/></svg>Brasil</a></nav><script src="app.js"></script></body></html>
