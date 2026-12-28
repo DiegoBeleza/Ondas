@@ -287,6 +287,9 @@ function leitura(p,ms,vs,k){
 }
 const geral=(p,k)=>p.m?leitura(p,[{n:'',j:p.m}],p.a?[{n:'',j:p.a}]:[],k)[0]:null;
 
+let semVento='';
+const motivo=e=>{const t=String(e?.message||e||'');return/limit/i.test(t)?'limite de consultas do serviço atingido nesta conexão':/abort|fetch|load|network/i.test(t)?'o serviço de vento não respondeu':t||'erro desconhecido'};
+const avisoVento=m=>`Sem vento agora (${esc(m)}). A nota usa só as ondas.`;
 async function carrega(){
   $('sub').textContent='Buscando a previsão de todas as praias…';
   const ll=`latitude=${PRAIAS.map(p=>p.la).join()}&longitude=${PRAIAS.map(p=>p.lo).join()}&timezone=auto&forecast_days=7`;
@@ -294,7 +297,7 @@ async function carrega(){
   if(m.status!=='fulfilled'){
     $('tit').textContent='Não consegui buscar a previsão';
     $('sub').innerHTML='Confira a internet. Se ela estiver boa, o serviço de previsão pode estar fora do ar por alguns minutos. <button class="pil" id="dnv">Tentar de novo</button>';return}
-  const L=[].concat(m.value),A=a.status==='fulfilled'?[].concat(a.value):[];
+  const L=[].concat(m.value),A=a.status==='fulfilled'?[].concat(a.value):[];semVento=a.status==='fulfilled'?'':motivo(a.reason);
   PRAIAS.forEach((p,i)=>{p.m=L[i];p.a=A[i]});
   DIAS=[...new Set(L[0].hourly.time.map(t=>t.slice(0,10)))];
   // depois das 16h, a leitura de hoje já passou
@@ -310,7 +313,7 @@ function desenha(){
   if(T.length){const{p,r}=T[0];$('tit').textContent=`Melhor ${onde}: ${p.nome}`;
     $('sub').textContent=`${p.cid}, ${p.uf}, ${dia(sel,{weekday:'long',day:'numeric'})}, ${r.per}: cerca de ${num(r.h)} m na praia, ${num(r.t,0)} s, ondulação de ${rosa(r.d)}${ok(r.v)?`, vento de ${num(r.v,0)} km/h ${tipoV(r.vd,p.face)}`:''}. Nota ${num(r.nota)}.`}
   else{$('tit').textContent=uf==='FAV'?'Nenhuma favorita ainda':'Sem previsão para este dia';$('sub').textContent=uf==='FAV'?'Abra uma praia e toque em Favoritar.':''}
-  $('rt').textContent=`Praias ${onde}, da melhor para a pior`;$('rs').textContent=`${T.length} praias. Altura estimada na praia, no melhor período do dia.`;
+  $('rt').textContent=`Praias ${onde}, da melhor para a pior`;$('rs').innerHTML=`${T.length} praias. Altura estimada na praia, no melhor período do dia.${semVento?' '+avisoVento(semVento):''}`;
   const N=todas?T.length:20;
   $('lista').innerHTML=T.slice(0,N).map(({p,r})=>`<button class="r" data-p="${p.i}"><span><b>${esc(p.nome)}</b><small>${esc(p.cid)}, ${p.uf}</small></span><span>${num(r.h)} m<small>${num(r.t,0)} s ${rosa(r.d)}</small></span><span class="dir">Nota ${num(r.nota)}<small>${palavra(r.nota)}</small></span></button>`).join('');
   $('mais').hidden=T.length<=N;$('mais').textContent=`Ver todas as ${T.length}`;mapa(T);
@@ -329,7 +332,7 @@ async function abre(p){
   praia=p;det={ms:[],vs:[],mare:null,falhas:[],pronto:false};const meu=++pedido;$('det').hidden=false;pinta();$('det').scrollIntoView({block:'start'});
   const ll=`latitude=${p.la}&longitude=${p.lo}&timezone=auto&forecast_days=7`,H='&hourly=';
   const T=[...ONDAS.map(([n,m])=>pega(MAR+ll+'&cell_selection=sea&models='+m+H+'wave_height,wave_period,wave_direction').then(j=>j.hourly?.wave_height?.some(ok)?['ms',{n,j}]:Promise.reject(),).catch(()=>['f','ondas '+n])),
-    ...VENTOS.map(([n,m])=>pega(AR+ll+'&models='+m+H+'wind_speed_10m,wind_direction_10m,wind_gusts_10m').then(j=>j.hourly?.wind_speed_10m?.some(ok)?['vs',{n,j}]:Promise.reject()).catch(()=>['f','vento '+n])),
+    ...VENTOS.map(([n,m])=>pega(AR+ll+'&models='+m+H+'wind_speed_10m,wind_direction_10m,wind_gusts_10m').then(j=>j.hourly?.wind_speed_10m?.some(ok)?['vs',{n,j}]:Promise.reject('sem dados')).catch(e=>{det.mv=motivo(e);return['f','vento '+n]})),
     pega(MAR+ll+'&cell_selection=sea'+H+'sea_level_height_msl,sea_surface_temperature').then(j=>['mare',j]).catch(()=>['f','maré'])];
   const res=await Promise.all(T);if(meu!==pedido)return;
   res.forEach(([k,v])=>{if(k==='f')det.falhas.push(v);else if(k==='mare')det.mare=v;else det[k].push(v)});
@@ -379,7 +382,7 @@ function pinta(){
     <div><h3>O que cada modelo diz</h3><table><thead><tr><th>Ondas, mar aberto</th>${H.map(r=>`<th>${r.per[0].toUpperCase()+r.per.slice(1)}</th>`).join('')}</tr></thead><tbody>${det.ms.map(m=>`<tr><td>${m.n}</td>${H.map(r=>{const x=r.O.find(o=>o.n===m.n)?.x;return`<td>${x?`${num(x.h)} m ${ok(x.d)?rosa(x.d):''}, ${num(x.t,0)} s`:'–'}</td>`}).join('')}</tr>`).join('')}</tbody></table>
     ${nv?`<table class="sec"><thead><tr><th>Vento, km/h</th>${H.map(r=>`<th>${r.per[0].toUpperCase()+r.per.slice(1)}</th>`).join('')}</tr></thead><tbody>${det.vs.map(m=>`<tr><td>${m.n}</td>${H.map(r=>{const x=r.V.find(o=>o.n===m.n)?.x;return`<td>${x?`${num(x.v,0)} ${ok(x.vd)?rosa(x.vd):''}${ok(x.raj)?`, rajada ${num(x.raj,0)}`:''}`:'–'}</td>`}).join('')}</tr>`).join('')}</tbody></table>`:''}
     ${H.map(r=>ok(r.v)?`<p style="margin-top:8px">Vento da ${r.per}: ${num(r.v,0)} km/h de ${rosa(r.vd)}${tipoV(r.vd,p.face)?', '+tipoV(r.vd,p.face):''}.</p>`:'').join('')}${ok(ag)?`<p style="margin-top:8px">Água: ${num(ag,0)} °C.</p>`:''}
-    <div class="sec"><h3>Maré</h3>${mareSvg()}</div>${det.falhas.length?`<p class="mut sec">Não responderam: ${det.falhas.join(', ')}.</p>`:''}</div></div>`}
+    <div class="sec"><h3>Maré</h3>${mareSvg()}</div>${nv?'':`<p class="sec"><b>${avisoVento(det.mv||semVento)}</b></p>`}${det.falhas.length?`<p class="mut sec">Não responderam: ${det.falhas.join(', ')}.</p>`:''}</div></div>`}
   }
   $('det').innerHTML=`<div class="barra"><button class="pil" id="volta">Voltar à lista</button><button class="pil" id="fav" aria-pressed="${f}">${f?'Favorita':'Favoritar'}</button></div><h2>${esc(p.nome)}</h2><p class="mut">${esc(p.cid)}${p.uf?', '+p.uf:''}</p>${ideal(p)}${c}<hr style="border:0;border-top:1px solid var(--line);margin:36px 0">`;
 }
