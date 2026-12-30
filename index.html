@@ -449,7 +449,7 @@ function extremos(j){
 }
 const dSite=e=>{const m=/^\d{4}-(\d\d)-(\d\d)(.*)$/.exec(e||'');return m?esc(m[2]+'/'+m[1]+m[3]):''};
 function mare(p){
-  const s=met==='sites'?p.s:null,A=(s?.mare?.dias?.[sel]||[]).filter(x=>ok(x.m)),W=s?.mare?SITES.mare_windguru?.dias?.[sel]||[]:[];
+  const s=met==='sites'?p.s:null,A=(s?.mare?.dias?.[sel]||[]).filter(x=>ok(x.m)),W=s?.mare&&p.uf==='SP'?SITES.mare_windguru?.dias?.[sel]||[]:[];
   const lin=(n,a)=>`<p style="margin-top:8px"><b>${esc(n)}:</b> ${a.map(x=>`${x.tipo?esc(x.tipo)+' ':''}${esc(x.hora)} (${num(x.m,2)} m)`).join(', ')}</p>`;
   return mareSvg()+(det.mare?'<p class="mut">Curva: modelo do Open-Meteo.</p>':'')+(A.length?lin(s.mare.fonte,A):'')+(W.length?lin(SITES.mare_windguru.fonte,W):'')+(A.length&&W.length?'<p class="mut" style="margin-top:8px">Cada fonte usa um zero diferente. Compare os horários, não as alturas.</p>':'');
 }
