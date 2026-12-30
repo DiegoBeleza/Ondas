@@ -42,6 +42,7 @@ main{padding-block:32px}h2{font-size:34px}
 .r{display:grid;grid-template-columns:minmax(0,1fr) 84px 92px;gap:10px;align-items:center;width:100%;min-height:58px;padding:8px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
 .r small,.d small{display:block;font-size:13px;color:var(--mut)}.dir{text-align:right;font-weight:600}
 #lista{margin-top:12px;columns:2 420px;column-gap:40px}.r{break-inside:avoid}
+#rs .atu{background:var(--sky)}.atu{display:flex;width:fit-content;align-items:center;margin-top:10px;color:var(--ink);text-decoration:none}
 #mais{margin-top:16px;background:var(--sky)}
 #det{scroll-margin-top:12px}.barra{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.barra .pil{background:var(--sky)}.barra .pil[aria-pressed=true]{background:var(--ink)}
 .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:24px}@media(max-width:820px){.g{grid-template-columns:minmax(0,1fr)}}
@@ -64,8 +65,8 @@ footer{background:var(--deep);color:#fff;padding-block:32px}footer p{margin-top:
 <footer><div class="in"><h2>Como a leitura é feita</h2>
 <p><b>Todas as praias.</b> A nota sai de um cálculo próprio: altura, período e direção da ondulação, vento e maré, comparados com o lado para onde cada praia olha. Ondulação de frente chega inteira; de lado, chega menor. Vento da terra soma, vento do mar tira. Maré muito cheia ou muito seca tira um pouco, mais onde ela varia mais. O app testa cada hora do dia e mostra a melhor da manhã ou da tarde.</p>
 <p>A lista usa um modelo por praia. Ao abrir uma praia, entram até quatro modelos de ondas (Météo-France, ECMWF, NOAA e DWD) e três de vento (NOAA, DWD e ECMWF), com a mediana e a faixa entre eles. Ilhas, costões e bancos de areia não entram na conta, e a posição e a orientação das praias são aproximadas.</p>
-<p><b>Sites de surf.</b> Só aparecem as praias com previsão lida em sites especializados. A altura é a mediana dos sites, com peso dobrado para o que prevê a própria praia. As leituras são feitas a pedido, não se atualizam sozinhas, e cada praia mostra os sites usados e a data de cada um. A maré não entra nesta nota.</p>
-<p>A previsão do tempo é do Open-Meteo nos dois métodos.</p>
+<p><b>Sites de surf.</b> Só aparecem as praias com previsão lida em sites especializados. A altura é a mediana dos sites, com peso dobrado para o que prevê a própria praia. O app não consegue ler esses sites sozinho: as leituras se renovam quando você pede ao Claude “atualizar ondas”, e cada praia mostra os sites usados e a data de cada um. A maré não entra nesta nota.</p>
+<p>O cálculo e a previsão do tempo, do Open-Meteo, se renovam ao abrir o app. Se a última busca tem menos de 10 minutos, ela é reaproveitada; o botão Atualizar agora busca de novo após 1 minuto.</p>
 <p>Quando não há tábua de um site, a maré vem de um modelo com zero no nível médio do mar e pode diferir da tábua oficial, sobretudo dentro de baías e canais. Não use para navegação. Confira o mar e as bandeiras dos guarda-vidas antes de entrar.</p>
 <p>Dados: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), a partir de Météo-France/Copernicus Marine, ECMWF, NOAA e DWD. Busca de praias: <a href="https://www.openstreetmap.org/copyright">© colaboradores do OpenStreetMap</a>. Uso pessoal, não comercial.</p></div></footer>
 <script>
@@ -331,8 +332,8 @@ function tempo(j,k){
 let semVento='';
 const motivo=e=>{const t=String(e?.message||e||'');return/limit/i.test(t)?'limite de consultas do serviço atingido nesta conexão':/abort|fetch|load|network/i.test(t)?'o serviço de vento não respondeu':t||'erro desconhecido'};
 const avisoVento=m=>`Sem vento agora (${esc(m)}). A nota usa só as ondas.`;
-// Praias a menos de ~13 km dividem o mesmo ponto na lista, e a resposta vale 3 horas: o serviço limita consultas por minuto.
-const VALE=3*36e5,NUM=x=>typeof x==='number'?Math.round(x*100)/100:null;
+// Praias a menos de ~13 km dividem o mesmo ponto na lista, e a resposta vale 10 minutos: o serviço limita consultas por minuto.
+let VALE=6e5;const NUM=x=>typeof x==='number'?Math.round(x*100)/100:null;
 const abreL=c=>({...c,L:c.L.map(o=>{const t0=new Date(o.t0+':00Z').getTime();return{hourly:{...o.H,time:Array.from({length:o.n},(_,i)=>new Date(t0+i*36e5).toISOString().slice(0,16))}}})});
 try{['mar','ar'].forEach(n=>localStorage.removeItem('lista-'+n))}catch{}
 function pontos(){const G=[];PRAIAS.forEach(p=>{let g=G.find(g=>Math.hypot(g.la-p.la,g.lo-p.lo)<.12&&(!ok(g.face)||!ok(p.face)||dif(g.face,p.face)<=60));if(!g){g={la:p.la,lo:p.lo,face:p.face,k:p.la+','+p.lo};G.push(g)}p.pt=g.k});return G}
@@ -372,13 +373,14 @@ function desenha(){
   else if(espera){$('tit').textContent=F?'Suas favoritas':'Ondas do Brasil';$('sub').textContent='Buscando a previsão…'}
   else if(F&&!V.length){$('tit').textContent='Nenhuma favorita ainda';$('sub').textContent='Na aba Brasil, abra uma praia e toque em Favoritar.'}
   else if(S&&SITES.erro){$('tit').textContent='Não consegui carregar as leituras';$('sub').innerHTML='Confira a internet. <button class="pil" id="dnv">Tentar de novo</button>'}
-  else if(S&&!D.length){$('tit').textContent='Leitura dos sites vencida';$('sub').textContent='Peça ao Claude “atualizar ondas” para renovar, ou use Todas as praias, que é ao vivo.'}
+  else if(S&&!D.length){$('tit').textContent='Leitura dos sites vencida';$('sub').innerHTML=`Use Todas as praias, que é ao vivo, ou renove os sites. <a class="pil atu" href="https://claude.ai/new?q=atualizar%20ondas">Pedir atualização ao Claude</a>`}
   else if(!S&&erroMar){const lim=/limite/.test(erroMar);$('tit').textContent=lim?'Muitas consultas seguidas':'Não consegui buscar a previsão';
     $('sub').innerHTML=`${lim?'O serviço de previsão limita as consultas por conexão. Espere alguns minutos e tente de novo.':'Confira a internet. Se ela estiver boa, o serviço de previsão pode estar fora do ar por alguns minutos.'} <button class="pil" id="dnv">Tentar de novo</button>`}
   else{$('tit').textContent=`Sem leitura ${onde} neste dia`;$('sub').textContent=S?'Escolha outro dia ou estado, ou use Todas as praias.':'Escolha outro dia.'}
   const falta=S&&F?V.filter(p=>!X.some(o=>o.p===p)):[],hora=ms=>new Date(ms).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
   $('rt').textContent=`Praias ${onde}, da melhor para a pior`;
   $('rs').innerHTML=(S?`${X.length} ${X.length===1?'praia':'praias'} com leitura neste dia. Sites consultados em ${SITES?.coletado?new Date(SITES.coletado).toLocaleDateString('pt-BR',{day:'numeric',month:'long'}):'–'}.`:`${X.length} praias. Altura estimada na praia, na melhor hora do dia.${semVento?' '+avisoVento(semVento):''} Previsão das ${hora(lidaEm)}${velha?`, guardada no celular porque a busca falhou (${esc(velha)})`:''}.`)+(falta.length?` Sem leitura de sites: ${falta.map(p=>esc(p.nome)).join(', ')}.`:'');
+  $('rs').innerHTML+=S?` <a class="pil atu" href="https://claude.ai/new?q=${encodeURIComponent('atualizar ondas')}">Pedir atualização ao Claude</a>`:document.body.dataset.atu?' <button class="pil atu" disabled>Atualizando…</button>':' <button class="pil atu" id="atu">Atualizar agora</button>';
   const N=todas||F?X.length:20;
   $('lista').innerHTML=X.slice(0,N).map(({p,r})=>{const w=tempo(p.a,sel);return`<button class="r" data-p="${p.i}"><span><b>${esc(p.nome)}</b><small>${esc(p.cid)}, ${p.uf}</small>${w?`<small>${ico(w.cod)}${num(w.max,0)} °C${ok(w.ch)?`, chuva ${num(w.ch,0)}%`:''}</small>`:''}${r.fontes?`<small class="fts">${[...new Set(r.fontes.map(nomeF))].map(esc).join(', ')}</small>`:''}</span><span>${num(r.h)} m<small>${num(r.t,0)} s ${r.dir}</small><small>${r.hr!=null?r.hr+'h':r.per}</small></span><span class="dir">Nota ${num(r.nota)}<small>${palavra(r.nota)}</small></span></button>`}).join('');
   $('mais').hidden=X.length<=N;$('mais').textContent=`Ver todas as ${X.length}`;
@@ -410,7 +412,7 @@ function mapa(T){
 const VISTAS=new Map();
 async function abre(p,fica){
   const ch=p.id+met,g=VISTAS.get(ch),rola=()=>fica||$('det').scrollIntoView({block:'start'});
-  if(g&&Date.now()-g.em<18e5){praia=p;pedido++;det=g.det;$('det').hidden=false;pinta();rola();return}
+  if(g&&Date.now()-g.em<6e5){praia=p;pedido++;det=g.det;$('det').hidden=false;pinta();rola();return}
   praia=p;det={ms:[],vs:[],mare:null,tp:null,falhas:[],pronto:false};const meu=++pedido,S=met==='sites';$('det').hidden=false;pinta();rola();
   const ll=`latitude=${p.la}&longitude=${p.lo}&timezone=auto&forecast_days=7`,H='&hourly=';
   const J=[...(S?[]:ONDAS.map(([n,m])=>pega(MAR+ll+'&cell_selection=sea&models='+m+H+'wave_height,wave_period,wave_direction').then(j=>j.hourly?.wave_height?.some(ok)?['ms',{n,j}]:Promise.reject()).catch(()=>['f','ondas '+n]))),
@@ -503,7 +505,7 @@ $('busca').addEventListener('submit',async e=>{e.preventDefault();const t=$('q')
     mostra([...L,...N],L.length+N.length?'':'<p>Nenhuma praia com esse nome. Tente com a cidade junto, ex.: “Praia Brava Ubatuba”.</p>')}
   catch{mostra(L,'<p>A busca por outras praias não respondeu. Só apareceram as da lista do app.</p>')}});
 const fecha=()=>{if(location.hash)history.replaceState(null,'',location.pathname);praia=null;pedido++;$('det').hidden=true};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-uf],[data-p],[data-a],[data-met],[data-aba],#mais,#volta,#fav,#dnv');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-uf],[data-p],[data-a],[data-met],[data-aba],#mais,#volta,#fav,#dnv,#atu');if(!b)return;const d=b.dataset;
   if(d.met){const noDet=!!b.closest('#det');if(d.met===met)return;met=d.met;guarda('metodo',met);todas=false;desenha();if(praia)abre(praia,true);document.querySelector(`${noDet?'#det':'#met'} [data-met="${met}"]`)?.focus({preventScroll:true})}
   else if(d.aba){fecha();aba=d.aba;todas=false;desenha();scrollTo(0,0)}
   else if(d.k){const pai=b.closest('#dias');sel=d.k;desenha();if(praia)pinta();document.querySelector(`${pai?'#dias':'#det'} [data-k="${sel}"]`)?.focus({preventScroll:true})}
@@ -513,12 +515,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-u
   else if(b.id==='mais'){todas=true;desenha()}
   else if(b.id==='volta'){fecha();$('rank').scrollIntoView()}
   else if(b.id==='fav'){const id=praia.id;if(praia.i<0){praia.i=PRAIAS.length;PRAIAS.push(praia);const ex=le('extras',[]);guarda('extras',[...ex.filter(x=>x.id!==id),{id,uf:praia.uf,nome:praia.nome,cid:praia.cid,la:praia.la,lo:praia.lo,face:praia.face}]);praia.m=det.ms[0]?.j;praia.a=det.tp}favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];guarda('favs',favs);pinta();desenha()}
+  else if(b.id==='atu'){b.disabled=true;b.textContent='Atualizando…';VALE=6e4;VISTAS.clear();document.body.dataset.atu=1;carrega().finally(()=>{VALE=6e5;delete document.body.dataset.atu;desenha()})}
   else if(b.id==='dnv')carrega()});
 document.addEventListener('change',e=>{if(e.target.id==='face'&&e.target.value!==''){praia.face=+e.target.value;const ex=le('extras',[]),x=ex.find(x=>x.id===praia.id);if(x){x.face=praia.face;guarda('extras',ex)}pinta();desenha()}});
 le('extras',[]).filter(x=>favs.includes(x.id)&&ok(x.la)&&ok(x.lo)).forEach(x=>PRAIAS.push({...x,i:PRAIAS.length}));
 const doHash=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}const p=h&&PRAIAS.find(p=>p.id.startsWith(h+'-'));if(p)abre(p)};
 carrega().then(doHash);addEventListener('hashchange',doHash);
 // o app sempre abre na aba Brasil, também quando volta depois de meia hora fechado
-let saiu=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)saiu=Date.now();else if(saiu&&Date.now()-saiu>18e5)location.replace(location.pathname)});
+let saiu=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)saiu=Date.now();else if(saiu&&Date.now()-saiu>18e5)location.replace(location.pathname);else if(lidaEm&&Date.now()-lidaEm>6e5)carrega()});
 }
 </script><div id="instala" hidden></div><nav class="abas" aria-label="Seções"><button data-aba="BR" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c4 0 5-9 11-9 4 0 5 4 2 4.500M2 20h20M11 14c1 2 4 3 11 3"/></svg>Brasil</button><button data-aba="FAV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg>Favoritas</button></nav><script src="app.js"></script></body></html>
